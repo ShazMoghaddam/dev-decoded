@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://shazmoghaddam.github.io/dev-decoded/sitemap.xml

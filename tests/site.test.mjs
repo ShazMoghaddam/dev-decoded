@@ -81,6 +81,17 @@ describe('site-wide', () => {
     assert.ok(seen.size >= PAGES.length, `checked ${seen.size} links`);
   });
 
+  test('every page has a link-preview image that exists', async () => {
+    for (const path of [...PAGES, ...SHEET_PAGES]) {
+      const { page, close } = await open(path);
+      const image = await page.getAttribute('meta[property="og:image"]', 'content');
+      await close();
+      assert.ok(image?.startsWith('https://shazmoghaddam.github.io/dev-decoded/'), `${path}: ${image}`);
+      const res = await fetch(image.replace('https://shazmoghaddam.github.io/dev-decoded/', server.url));
+      assert.equal(res.status, 200, `${path}: ${image}`);
+    }
+  });
+
   test('unknown pages get the 404 page', async () => {
     const { response, page, close } = await open('no-such-page/');
     assert.equal(response.status(), 404);

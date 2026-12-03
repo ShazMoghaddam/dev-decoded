@@ -1,0 +1,23 @@
+name: Correction
+description: Something is wrong or out of date
+labels: [correction]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Where is it?
+      description: The page link, or the guide or cheat sheet and the entry
+      placeholder: https://shazmoghaddam.github.io/dev-decoded/headers/ (X-XSS-Protection)
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What's wrong, and what should it say?
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: A link to documentation or an announcement that confirms it, if you have one

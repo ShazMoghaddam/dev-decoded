@@ -1,0 +1,31 @@
+name: Suggest an entry
+description: An acronym, status code, header, exception or cheat sheet line that's missing
+labels: [content]
+body:
+  - type: dropdown
+    id: where
+    attributes:
+      label: Which guide or cheat sheet?
+      options:
+        - Tech acronyms
+        - HTTP status codes
+        - HTTP headers
+        - Python exceptions
+        - A cheat sheet
+        - A new cheat sheet
+    validations:
+      required: true
+  - type: input
+    id: term
+    attributes:
+      label: Term
+      placeholder: SBOM
+    validations:
+      required: true
+  - type: textarea
+    id: meaning
+    attributes:
+      label: What it means, in plain English
+      placeholder: Software Bill of Materials. A list of every component and dependency in a piece of software.
+    validations:
+      required: true
