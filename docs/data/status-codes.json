@@ -1,0 +1,576 @@
+{
+  "reviewed": "2026-12",
+  "featured": {
+    "id": "essentials",
+    "label": "Must-know codes",
+    "terms": [
+      "200",
+      "201",
+      "204",
+      "301",
+      "302",
+      "304",
+      "400",
+      "401",
+      "403",
+      "404",
+      "405",
+      "409",
+      "410",
+      "422",
+      "429",
+      "500",
+      "502",
+      "503",
+      "504"
+    ]
+  },
+  "demo": [
+    {
+      "term": "200",
+      "gloss": "OK"
+    },
+    {
+      "term": "301",
+      "gloss": "Moved Permanently"
+    },
+    {
+      "term": "403",
+      "gloss": "Forbidden"
+    },
+    {
+      "term": "418",
+      "gloss": "I'm a teapot"
+    },
+    {
+      "term": "429",
+      "gloss": "Too Many Requests"
+    },
+    {
+      "term": "500",
+      "gloss": "Internal Server Error"
+    },
+    {
+      "term": "503",
+      "gloss": "Service Unavailable"
+    }
+  ],
+  "categories": [
+    {
+      "id": "info",
+      "name": "1xx Informational",
+      "short": "1xx",
+      "color": "#2563EB",
+      "items": [
+        {
+          "term": "100",
+          "label": "Continue",
+          "detail": "The server got the request headers and the client can go ahead and send the body"
+        },
+        {
+          "term": "101",
+          "label": "Switching Protocols",
+          "detail": "The server agrees to switch to a different protocol, for example upgrading to WebSocket"
+        },
+        {
+          "term": "102",
+          "label": "Processing",
+          "detail": "The server has the request and is working on it, but there is no response yet (WebDAV)"
+        },
+        {
+          "term": "103",
+          "label": "Early Hints",
+          "detail": "Lets the browser start preloading resources while the real response is still being prepared"
+        },
+        {
+          "term": "104",
+          "label": "Upload Resumption Supported",
+          "detail": "A provisional code, registered in 2024 and still a draft, that signals the server supports resumable uploads"
+        }
+      ]
+    },
+    {
+      "id": "success",
+      "name": "2xx Success",
+      "short": "2xx",
+      "color": "#16A34A",
+      "items": [
+        {
+          "term": "200",
+          "label": "OK",
+          "detail": "The request worked, everything is fine"
+        },
+        {
+          "term": "201",
+          "label": "Created",
+          "detail": "The request worked and a new resource was created as a result"
+        },
+        {
+          "term": "202",
+          "label": "Accepted",
+          "detail": "The request was accepted for processing but has not finished yet"
+        },
+        {
+          "term": "203",
+          "label": "Non-Authoritative Information",
+          "detail": "The response is fine but the info came from a copy, not the original source"
+        },
+        {
+          "term": "204",
+          "label": "No Content",
+          "detail": "It worked, but there is nothing to send back in the body"
+        },
+        {
+          "term": "205",
+          "label": "Reset Content",
+          "detail": "It worked, and the client should reset the form or document view"
+        },
+        {
+          "term": "206",
+          "label": "Partial Content",
+          "detail": "Only part of the resource is being sent back, used for range requests and resumable downloads"
+        },
+        {
+          "term": "207",
+          "label": "Multi-Status",
+          "detail": "Carries several status codes at once for a batch of operations (WebDAV)"
+        },
+        {
+          "term": "208",
+          "label": "Already Reported",
+          "detail": "Avoids listing the same resource twice inside a multi-status reply (WebDAV)"
+        },
+        {
+          "term": "226",
+          "label": "IM Used",
+          "detail": "The server returned the result of applying updates to the resource (delta encoding)"
+        }
+      ]
+    },
+    {
+      "id": "redirect",
+      "name": "3xx Redirection",
+      "short": "3xx",
+      "color": "#D97706",
+      "items": [
+        {
+          "term": "300",
+          "label": "Multiple Choices",
+          "detail": "There is more than one possible response and the client can pick one"
+        },
+        {
+          "term": "301",
+          "label": "Moved Permanently",
+          "detail": "The resource has a new permanent home, use the new URL from now on"
+        },
+        {
+          "term": "302",
+          "label": "Found",
+          "detail": "The resource is temporarily somewhere else, keep using the original URL"
+        },
+        {
+          "term": "303",
+          "label": "See Other",
+          "detail": "Go and fetch the resource from another URL using a GET request"
+        },
+        {
+          "term": "304",
+          "label": "Not Modified",
+          "detail": "Nothing changed since last time, so use your cached copy"
+        },
+        {
+          "term": "305",
+          "label": "Use Proxy",
+          "detail": "Deprecated. Once told the client to reach the resource through a set proxy, dropped for security reasons"
+        },
+        {
+          "term": "306",
+          "label": "(Unused)",
+          "detail": "Reserved but never used. The number is retired and kept aside in the spec"
+        },
+        {
+          "term": "307",
+          "label": "Temporary Redirect",
+          "detail": "Like 302, but the client must reuse the same method, for example keep a POST as a POST"
+        },
+        {
+          "term": "308",
+          "label": "Permanent Redirect",
+          "detail": "Like 301, but the client must reuse the same method rather than switching to GET"
+        }
+      ]
+    },
+    {
+      "id": "client",
+      "name": "4xx Client errors",
+      "short": "4xx",
+      "color": "#DC2626",
+      "items": [
+        {
+          "term": "400",
+          "label": "Bad Request",
+          "detail": "The server could not understand the request, usually a malformed or invalid one"
+        },
+        {
+          "term": "401",
+          "label": "Unauthorized",
+          "detail": "You need to log in or provide valid credentials first"
+        },
+        {
+          "term": "402",
+          "label": "Payment Required",
+          "detail": "Reserved for future use, occasionally used to signal a paywall or spent quota"
+        },
+        {
+          "term": "403",
+          "label": "Forbidden",
+          "detail": "The server understood you but refuses to allow it, even if you are logged in"
+        },
+        {
+          "term": "404",
+          "label": "Not Found",
+          "detail": "The server cannot find the resource, the classic dead link or missing page"
+        },
+        {
+          "term": "405",
+          "label": "Method Not Allowed",
+          "detail": "The HTTP method is not supported for this resource, for example POST where only GET is allowed"
+        },
+        {
+          "term": "406",
+          "label": "Not Acceptable",
+          "detail": "The server cannot produce a response that matches what the client said it would accept"
+        },
+        {
+          "term": "407",
+          "label": "Proxy Authentication Required",
+          "detail": "You must authenticate with the proxy server before the request can continue"
+        },
+        {
+          "term": "408",
+          "label": "Request Timeout",
+          "detail": "The server waited too long for the request and gave up"
+        },
+        {
+          "term": "409",
+          "label": "Conflict",
+          "detail": "The request clashes with the current state of the resource, for example an edit conflict"
+        },
+        {
+          "term": "410",
+          "label": "Gone",
+          "detail": "The resource used to exist here but has been permanently removed"
+        },
+        {
+          "term": "411",
+          "label": "Length Required",
+          "detail": "The request needs a Content-Length header and did not include one"
+        },
+        {
+          "term": "412",
+          "label": "Precondition Failed",
+          "detail": "A condition set in the request headers was not met by the server"
+        },
+        {
+          "term": "413",
+          "label": "Content Too Large",
+          "detail": "The request body is bigger than the server is willing to accept"
+        },
+        {
+          "term": "414",
+          "label": "URI Too Long",
+          "detail": "The requested URL is longer than the server will process"
+        },
+        {
+          "term": "415",
+          "label": "Unsupported Media Type",
+          "detail": "The body is in a format the server does not support, for example the wrong content type"
+        },
+        {
+          "term": "416",
+          "label": "Range Not Satisfiable",
+          "detail": "The requested part of the file cannot be delivered, the range is out of bounds"
+        },
+        {
+          "term": "417",
+          "label": "Expectation Failed",
+          "detail": "The server cannot meet the requirement set in the Expect header"
+        },
+        {
+          "term": "418",
+          "label": "I'm a teapot",
+          "detail": "An April Fools joke code from 1998, the server refuses to brew coffee because it is a teapot"
+        },
+        {
+          "term": "421",
+          "label": "Misdirected Request",
+          "detail": "The request reached a server that cannot produce a response for it"
+        },
+        {
+          "term": "422",
+          "label": "Unprocessable Content",
+          "detail": "The request is well formed but has semantic errors, common in APIs failing validation"
+        },
+        {
+          "term": "423",
+          "label": "Locked",
+          "detail": "The resource is locked and cannot be changed right now (WebDAV)"
+        },
+        {
+          "term": "424",
+          "label": "Failed Dependency",
+          "detail": "The request failed because an earlier request it depended on failed (WebDAV)"
+        },
+        {
+          "term": "425",
+          "label": "Too Early",
+          "detail": "The server will not risk processing a request that might be replayed"
+        },
+        {
+          "term": "426",
+          "label": "Upgrade Required",
+          "detail": "The client should switch to a different protocol, such as a newer TLS version"
+        },
+        {
+          "term": "428",
+          "label": "Precondition Required",
+          "detail": "The server insists the request be conditional to avoid a lost-update conflict"
+        },
+        {
+          "term": "429",
+          "label": "Too Many Requests",
+          "detail": "You have sent too many requests too quickly and are being rate limited"
+        },
+        {
+          "term": "431",
+          "label": "Request Header Fields Too Large",
+          "detail": "The headers are too big, often a single oversized header or cookie"
+        },
+        {
+          "term": "451",
+          "label": "Unavailable For Legal Reasons",
+          "detail": "The content is blocked for legal reasons such as censorship or a takedown"
+        }
+      ]
+    },
+    {
+      "id": "server",
+      "name": "5xx Server errors",
+      "short": "5xx",
+      "color": "#7C3AED",
+      "items": [
+        {
+          "term": "500",
+          "label": "Internal Server Error",
+          "detail": "A generic catch-all for when something broke on the server and it does not know what"
+        },
+        {
+          "term": "501",
+          "label": "Not Implemented",
+          "detail": "The server does not support the functionality needed to fulfil the request"
+        },
+        {
+          "term": "502",
+          "label": "Bad Gateway",
+          "detail": "A server acting as a gateway got an invalid response from the server upstream"
+        },
+        {
+          "term": "503",
+          "label": "Service Unavailable",
+          "detail": "The server is overloaded or down for maintenance, try again later"
+        },
+        {
+          "term": "504",
+          "label": "Gateway Timeout",
+          "detail": "A gateway server did not get a reply from the upstream server in time"
+        },
+        {
+          "term": "505",
+          "label": "HTTP Version Not Supported",
+          "detail": "The server does not support the HTTP version used in the request"
+        },
+        {
+          "term": "506",
+          "label": "Variant Also Negotiates",
+          "detail": "A content negotiation setup on the server is misconfigured and loops"
+        },
+        {
+          "term": "507",
+          "label": "Insufficient Storage",
+          "detail": "The server cannot store what it needs to complete the request (WebDAV)"
+        },
+        {
+          "term": "508",
+          "label": "Loop Detected",
+          "detail": "The server got stuck in an infinite loop while processing the request (WebDAV)"
+        },
+        {
+          "term": "510",
+          "label": "Not Extended",
+          "detail": "Obsoleted. Once meant the request needed a further extension for the server to fulfil it"
+        },
+        {
+          "term": "511",
+          "label": "Network Authentication Required",
+          "detail": "You must log in to the network to get access, typical of captive-portal WiFi"
+        }
+      ]
+    },
+    {
+      "id": "proxycdn",
+      "name": "Proxy and CDN codes",
+      "short": "Proxy & CDN",
+      "color": "#0891B2",
+      "items": [
+        {
+          "term": "444",
+          "label": "No Response",
+          "detail": "An nginx code that closes the connection and sends nothing back, often to drop bad or malicious requests"
+        },
+        {
+          "term": "460",
+          "label": "Client Closed Connection",
+          "detail": "An AWS load balancer code: the client dropped the connection before the load balancer could reply"
+        },
+        {
+          "term": "463",
+          "label": "Too Many Forwarded IPs",
+          "detail": "An AWS load balancer code: the X-Forwarded-For header carried more than 30 IP addresses"
+        },
+        {
+          "term": "464",
+          "label": "Incompatible Protocol Versions",
+          "detail": "An AWS load balancer code: mismatched HTTP protocol versions between the client and the target"
+        },
+        {
+          "term": "494",
+          "label": "Request Header Too Large",
+          "detail": "An nginx code for when the request's headers are bigger than nginx will accept"
+        },
+        {
+          "term": "495",
+          "label": "SSL Certificate Error",
+          "detail": "An nginx code for when the client's SSL certificate is invalid or cannot be verified"
+        },
+        {
+          "term": "496",
+          "label": "SSL Certificate Required",
+          "detail": "An nginx code for when the client did not present the SSL certificate the server requires"
+        },
+        {
+          "term": "497",
+          "label": "HTTP Sent to HTTPS Port",
+          "detail": "An nginx code for when a plain HTTP request lands on a port that expects HTTPS"
+        },
+        {
+          "term": "499",
+          "label": "Client Closed Request",
+          "detail": "An nginx code for when the client hung up before the server could answer"
+        },
+        {
+          "term": "520",
+          "label": "Web Server Returned an Unknown Error",
+          "detail": "Cloudflare could not make sense of the origin server's reply"
+        },
+        {
+          "term": "521",
+          "label": "Web Server Is Down",
+          "detail": "Cloudflare could not reach the origin server at all, it refused the connection"
+        },
+        {
+          "term": "522",
+          "label": "Connection Timed Out",
+          "detail": "Cloudflare could not open a connection to the origin server in time"
+        },
+        {
+          "term": "523",
+          "label": "Origin Is Unreachable",
+          "detail": "Cloudflare cannot find a route to the origin server, often a DNS or network issue"
+        },
+        {
+          "term": "524",
+          "label": "A Timeout Occurred",
+          "detail": "Cloudflare reached the origin but it did not answer before the timeout"
+        },
+        {
+          "term": "525",
+          "label": "SSL Handshake Failed",
+          "detail": "Cloudflare and the origin server could not agree on an SSL/TLS handshake"
+        },
+        {
+          "term": "526",
+          "label": "Invalid SSL Certificate",
+          "detail": "Cloudflare could not validate the origin server's SSL certificate"
+        },
+        {
+          "term": "527",
+          "label": "Railgun Error",
+          "detail": "Deprecated. Signalled a connection problem between Cloudflare and its Railgun service"
+        },
+        {
+          "term": "530",
+          "label": "Origin DNS Error",
+          "detail": "Cloudflare returns this alongside a 1xxx error, usually a DNS failure reaching the origin"
+        },
+        {
+          "term": "561",
+          "label": "Unauthorized",
+          "detail": "An AWS load balancer code: the identity provider returned an error while the load balancer was signing the user in"
+        }
+      ]
+    },
+    {
+      "id": "vendor",
+      "name": "Vendor and informal codes",
+      "short": "Vendor",
+      "color": "#64748B",
+      "items": [
+        {
+          "term": "419",
+          "label": "Page Expired",
+          "detail": "Not official. Laravel uses it when a form's CSRF token has expired"
+        },
+        {
+          "term": "420",
+          "label": "Enhance Your Calm",
+          "detail": "Not official. An old Twitter rate-limit code, also Method Failure in the Spring framework"
+        },
+        {
+          "term": "430",
+          "label": "Security Rejection",
+          "detail": "Not official. Shopify uses it to signal a request was blocked, for example too many URLs at once"
+        },
+        {
+          "term": "440",
+          "label": "Login Time-out",
+          "detail": "A Microsoft IIS code: the session expired and the user needs to log in again"
+        },
+        {
+          "term": "449",
+          "label": "Retry With",
+          "detail": "A Microsoft IIS code asking the client to retry after supplying more information"
+        },
+        {
+          "term": "509",
+          "label": "Bandwidth Limit Exceeded",
+          "detail": "Not official. Used by some hosts (cPanel, Apache) when a site goes over its bandwidth allowance"
+        },
+        {
+          "term": "529",
+          "label": "Site Is Overloaded",
+          "detail": "Not official. Used by Qualys and others when a service is temporarily overloaded"
+        },
+        {
+          "term": "598",
+          "label": "Network Read Timeout",
+          "detail": "An informal convention used by some proxies for a network read timeout"
+        },
+        {
+          "term": "599",
+          "label": "Network Connect Timeout",
+          "detail": "An informal convention used by some proxies for a network connection timeout"
+        }
+      ]
+    }
+  ]
+}

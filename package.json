@@ -1,0 +1,21 @@
+{
+  "name": "dev-decoded",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Plain-English field guides and tools for developers: tech acronyms, HTTP status codes, HTTP headers, Python exceptions, cron, regex and cheat sheets.",
+  "author": "Shaz Moghaddam (https://shazmoghaddam.github.io/)",
+  "license": "MIT",
+  "homepage": "https://shazmoghaddam.github.io/dev-decoded/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ShazMoghaddam/dev-decoded.git"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "serve": "node scripts/serve.mjs",
+    "test": "node --test tests/*.test.mjs"
+  }
+}
