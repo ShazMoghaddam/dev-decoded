@@ -1,0 +1,353 @@
+{
+  "title": "Mac shortcuts & Terminal",
+  "subtitle": "Keyboard shortcuts and Terminal commands for macOS",
+  "reviewed": "2026-12",
+  "color": "#8B5CF6",
+  "style": "code",
+  "sections": [
+    {
+      "title": "System",
+      "rows": [
+        [
+          "Cmd+Space",
+          "Spotlight search"
+        ],
+        [
+          "Cmd+Tab",
+          "Switch apps"
+        ],
+        [
+          "Cmd+Q",
+          "Quit the app"
+        ],
+        [
+          "Cmd+W",
+          "Close the window"
+        ],
+        [
+          "Cmd+M",
+          "Minimise"
+        ],
+        [
+          "Ctrl+Cmd+Q",
+          "Lock the screen"
+        ],
+        [
+          "Cmd+Opt+Esc",
+          "Force quit"
+        ]
+      ]
+    },
+    {
+      "title": "Screenshots",
+      "rows": [
+        [
+          "Cmd+Shift+3",
+          "Whole screen"
+        ],
+        [
+          "Cmd+Shift+4",
+          "Drag to select an area"
+        ],
+        [
+          "Cmd+Shift+4, then Space",
+          "One window"
+        ],
+        [
+          "Cmd+Shift+5",
+          "Screenshot and recording toolbar"
+        ],
+        [
+          "Add Ctrl to any of these",
+          "Copy instead of saving"
+        ]
+      ]
+    },
+    {
+      "title": "Text editing",
+      "rows": [
+        [
+          "Cmd+C  Cmd+V  Cmd+X",
+          "Copy, paste, cut"
+        ],
+        [
+          "Cmd+Shift+Opt+V",
+          "Paste without formatting"
+        ],
+        [
+          "Cmd+Z  Cmd+Shift+Z",
+          "Undo, redo"
+        ],
+        [
+          "Opt+Left / Right",
+          "Jump a word"
+        ],
+        [
+          "Cmd+Left / Right",
+          "Start, end of line"
+        ],
+        [
+          "Cmd+Up / Down",
+          "Start, end of document"
+        ],
+        [
+          "Opt+Delete",
+          "Delete a word"
+        ]
+      ]
+    },
+    {
+      "title": "Finder",
+      "rows": [
+        [
+          "Cmd+N  Cmd+T",
+          "New window, new tab"
+        ],
+        [
+          "Cmd+Shift+N",
+          "New folder"
+        ],
+        [
+          "Cmd+Delete",
+          "Move to Bin"
+        ],
+        [
+          "Space",
+          "Quick Look preview"
+        ],
+        [
+          "Cmd+I",
+          "Get info"
+        ],
+        [
+          "Cmd+Shift+G",
+          "Go to a folder by path"
+        ],
+        [
+          "Cmd+Shift+.",
+          "Show hidden files"
+        ]
+      ]
+    },
+    {
+      "title": "Files",
+      "rows": [
+        [
+          "Return",
+          "Rename"
+        ],
+        [
+          "Cmd+D",
+          "Duplicate"
+        ],
+        [
+          "Cmd+C, then Cmd+Opt+V",
+          "Move a file"
+        ],
+        [
+          "Opt while dragging",
+          "Copy instead of move"
+        ],
+        [
+          "Cmd+O",
+          "Open"
+        ]
+      ]
+    },
+    {
+      "title": "Windows",
+      "rows": [
+        [
+          "Ctrl+Up",
+          "Mission Control"
+        ],
+        [
+          "Ctrl+Down",
+          "All windows of this app"
+        ],
+        [
+          "Ctrl+Left / Right",
+          "Switch desktop"
+        ],
+        [
+          "Cmd+H  Cmd+Opt+H",
+          "Hide app, hide others"
+        ],
+        [
+          "Cmd+Ctrl+F",
+          "Full screen"
+        ],
+        [
+          "Cmd+Opt+D",
+          "Show or hide the Dock"
+        ]
+      ]
+    },
+    {
+      "title": "Terminal: files",
+      "rows": [
+        [
+          "ls -la",
+          "List all, with details"
+        ],
+        [
+          "cd ~/Desktop  cd ..",
+          "Change folder, go up"
+        ],
+        [
+          "pwd",
+          "Where am I"
+        ],
+        [
+          "mkdir -p a/b/c",
+          "Make folders"
+        ],
+        [
+          "cp -r src dst  mv src dst",
+          "Copy, move or rename"
+        ],
+        [
+          "rm -r folder",
+          "Delete for good, no Bin (careful)"
+        ],
+        [
+          "open .",
+          "Open this folder in Finder"
+        ]
+      ]
+    },
+    {
+      "title": "Terminal: everyday",
+      "rows": [
+        [
+          "cat file  less file",
+          "Print, page through a file"
+        ],
+        [
+          "grep -rn \"text\" .",
+          "Find text in files"
+        ],
+        [
+          "find . -name \"*.py\"",
+          "Find files by name"
+        ],
+        [
+          "which python3",
+          "Where a command lives"
+        ],
+        [
+          "brew install <name>",
+          "Install with Homebrew"
+        ],
+        [
+          "pbcopy < file  pbpaste",
+          "Copy to and from the clipboard"
+        ]
+      ]
+    },
+    {
+      "title": "Terminal: keys",
+      "rows": [
+        [
+          "Ctrl+C",
+          "Stop the running command"
+        ],
+        [
+          "Ctrl+L",
+          "Clear the screen"
+        ],
+        [
+          "Ctrl+A  Ctrl+E",
+          "Start, end of line"
+        ],
+        [
+          "Ctrl+R",
+          "Search command history"
+        ],
+        [
+          "Ctrl+U",
+          "Delete to the start of the line"
+        ],
+        [
+          "Tab",
+          "Autocomplete"
+        ],
+        [
+          "!!",
+          "Run the last command again"
+        ]
+      ]
+    },
+    {
+      "title": "Browser",
+      "rows": [
+        [
+          "Cmd+L",
+          "Address bar"
+        ],
+        [
+          "Cmd+T  Cmd+W",
+          "New tab, close tab"
+        ],
+        [
+          "Cmd+Shift+T",
+          "Reopen the closed tab"
+        ],
+        [
+          "Cmd+R  Cmd+Shift+R",
+          "Reload, reload without cache"
+        ],
+        [
+          "Cmd+1 to Cmd+9",
+          "Jump to a tab"
+        ],
+        [
+          "Cmd+Opt+I",
+          "Developer tools"
+        ]
+      ]
+    },
+    {
+      "title": "Accessibility",
+      "rows": [
+        [
+          "Cmd+F5",
+          "VoiceOver on or off"
+        ],
+        [
+          "Cmd+Opt+F5",
+          "Accessibility shortcuts"
+        ],
+        [
+          "Cmd+Opt+8",
+          "Zoom on or off (turn on in Settings)"
+        ],
+        [
+          "Cmd+Ctrl+Opt+8",
+          "Invert colours"
+        ]
+      ]
+    },
+    {
+      "title": "Power",
+      "rows": [
+        [
+          "Cmd+Opt+Power",
+          "Sleep"
+        ],
+        [
+          "Ctrl+Cmd+Power",
+          "Force restart, without saving"
+        ],
+        [
+          "Cmd+Shift+Q",
+          "Log out"
+        ],
+        [
+          "Cmd+,",
+          "App settings"
+        ]
+      ]
+    }
+  ]
+}

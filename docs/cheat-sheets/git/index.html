@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-GB" data-root="../../" data-page="cheat-sheets">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Git & GitHub, decoded</title>
+<meta name="description" content="A free one-page Git &amp; GitHub cheat sheet: version control, branching, collaboration and everyday workflows. View online, search it, or download the PDF.">
+<meta name="author" content="Shaz Moghaddam">
+<meta name="theme-color" content="#EFEFE9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1013" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://shazmoghaddam.github.io/dev-decoded/cheat-sheets/git/">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="dev, decoded.">
+<meta property="og:title" content="Git & GitHub, decoded">
+<meta property="og:description" content="A free one-page Git &amp; GitHub cheat sheet: version control, branching, collaboration and everyday workflows. View online, search it, or download the PDF.">
+<meta property="og:url" content="https://shazmoghaddam.github.io/dev-decoded/cheat-sheets/git/">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+  // Set the theme before first paint: the visitor's choice, else the device's.
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem('dd-theme'); } catch (e) {}
+    document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  })();
+</script>
+<link rel="preload" href="../../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/decoded.css">
+</head>
+<body class="sheet-page">
+<a class="skip" href="#content">Skip to content</a>
+<nav id="site-nav"></nav>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow"><a href="../">Cheat sheet</a> · <span id="sheetCount">&nbsp;</span></p>
+    <h1>Git &amp; GitHub,<br>decoded<span class="dot">.</span></h1>
+    <p class="lede">Version control, branching, collaboration and everyday workflows.</p>
+    <p class="reviewed" id="reviewed">&nbsp;</p>
+    <p class="sheet-callout" id="sheetCallout" hidden></p>
+    <div class="sheet-tools">
+      <a class="btn primary" href="../pdf/git.pdf" download>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 11l4 4 4-4M4 19h16"/></svg>
+        Download PDF
+      </a>
+      <button class="btn" id="printBtn" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M8 14h8v7H8z"/></svg>
+        Print
+      </button>
+      <button class="btn" id="shareBtn" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+        Share
+      </button>
+      <div class="search" role="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="filter" type="search" placeholder="Filter this sheet" autocomplete="off" spellcheck="false" aria-label="Filter this cheat sheet">
+        <span class="kbd" aria-hidden="true">/</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="sheet sheet-body" id="content" data-sheet="git">
+  <div class="wrap">
+    <div class="print-head">
+      <div>
+        <p class="print-title" aria-hidden="true">Git &amp; GitHub</p>
+        <p>Version control, branching, collaboration and everyday workflows</p>
+        <p class="print-note" id="printNote" hidden></p>
+      </div>
+      <div class="print-meta"><b>dev, decoded.</b><br>shazmoghaddam.github.io/dev-decoded/cheat-sheets/git/<br><span id="printReviewed"></span></div>
+    </div>
+    <div class="sheet-grid" id="sheetGrid"><p class="loading">Loading&#8230;</p></div>
+    <div class="noresults" id="noresults" hidden>
+      <div class="big">No matches</div>
+      <div>Nothing on this sheet for that. Try a shorter word.</div>
+    </div>
+    <p class="print-foot">Free and open source, MIT licence · © 2026 Shaz Moghaddam · London</p>
+    <noscript><p class="wrap loading">This page needs JavaScript to search and filter. Turn it on and refresh.</p></noscript>
+  </div>
+</main>
+
+<footer id="site-footer"></footer>
+<script type="module" src="../../assets/js/shell.js"></script>
+<script type="module" src="../../assets/js/sheet.js"></script>
+</body>
+</html>

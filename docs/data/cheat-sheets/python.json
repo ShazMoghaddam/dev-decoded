@@ -1,0 +1,333 @@
+{
+  "title": "Python",
+  "subtitle": "Quick-reference syntax for everyday Python",
+  "reviewed": "2026-12",
+  "color": "#3776AB",
+  "style": "code",
+  "sections": [
+    {
+      "title": "Data types",
+      "rows": [
+        [
+          "42  3.14  2+3j",
+          "int, float, complex"
+        ],
+        [
+          "\"hello\"  f\"Hi {name}\"",
+          "str and f-string"
+        ],
+        [
+          "True  False  None",
+          "bool and the null value"
+        ],
+        [
+          "[1, 2, 3]",
+          "list, mutable"
+        ],
+        [
+          "(1, 2)",
+          "tuple, immutable"
+        ],
+        [
+          "{\"a\": 1}",
+          "dict"
+        ],
+        [
+          "{1, 2, 3}",
+          "set, unique items"
+        ]
+      ]
+    },
+    {
+      "title": "Control flow",
+      "rows": [
+        [
+          "if x > 0: ... elif x == 0: ... else: ...",
+          "Branches"
+        ],
+        [
+          "for i in range(5):",
+          "Loop 0 to 4"
+        ],
+        [
+          "while x > 0:",
+          "Loop while true"
+        ],
+        [
+          "y = \"pos\" if x > 0 else \"neg\"",
+          "Inline if"
+        ],
+        [
+          "break  continue  pass",
+          "Exit, skip, do nothing"
+        ],
+        [
+          "match cmd:  case \"go\": ...",
+          "Pattern matching (3.10+)"
+        ]
+      ]
+    },
+    {
+      "title": "Functions",
+      "rows": [
+        [
+          "def greet(name=\"world\"):",
+          "Default argument"
+        ],
+        [
+          "def fn(*args, **kwargs):",
+          "Any positional and keyword args"
+        ],
+        [
+          "def add(a: int, b: int) -> int:",
+          "Type hints"
+        ],
+        [
+          "square = lambda x: x * x",
+          "One-line function"
+        ],
+        [
+          "return a, b",
+          "Return several values"
+        ],
+        [
+          "@decorator",
+          "Wrap a function"
+        ]
+      ]
+    },
+    {
+      "title": "Lists",
+      "rows": [
+        [
+          "nums[1:3]  nums[-1]",
+          "Slice, last item"
+        ],
+        [
+          "nums[::-1]",
+          "Reversed copy"
+        ],
+        [
+          "[x * 2 for x in nums if x > 0]",
+          "Comprehension"
+        ],
+        [
+          "sorted(nums, reverse=True)",
+          "New sorted list"
+        ],
+        [
+          "nums.append(4)  nums.pop()",
+          "Add, remove last"
+        ],
+        [
+          "list(zip(names, ages))",
+          "Pair up two lists"
+        ]
+      ]
+    },
+    {
+      "title": "Strings",
+      "rows": [
+        [
+          "s.strip()  s.lower()  s.upper()",
+          "Trim and change case"
+        ],
+        [
+          "s.replace(\"a\", \"b\")",
+          "Replace text"
+        ],
+        [
+          "s.split(\",\")  \",\".join(items)",
+          "Split and join"
+        ],
+        [
+          "s.startswith(\"H\")",
+          "Prefix check"
+        ],
+        [
+          "f\"{price:.2f}\"  f\"{n:,}\"",
+          "2 decimals, thousands"
+        ],
+        [
+          "f\"{x=}\"",
+          "Prints x=value, for debugging"
+        ]
+      ]
+    },
+    {
+      "title": "Dicts and sets",
+      "rows": [
+        [
+          "d.get(\"key\", 0)",
+          "Read with a default"
+        ],
+        [
+          "d.items()",
+          "Key, value pairs"
+        ],
+        [
+          "{**d1, **d2}  d1 | d2",
+          "Merge dicts"
+        ],
+        [
+          "{k: v for k, v in pairs}",
+          "Dict comprehension"
+        ],
+        [
+          "a & b  a | b  a - b",
+          "Intersect, union, difference"
+        ]
+      ]
+    },
+    {
+      "title": "Classes",
+      "rows": [
+        [
+          "class Dog(Animal):",
+          "Inherit from Animal"
+        ],
+        [
+          "def __init__(self, name):",
+          "Constructor"
+        ],
+        [
+          "self.name = name",
+          "Instance attribute"
+        ],
+        [
+          "super().__init__(name)",
+          "Call the parent"
+        ],
+        [
+          "@dataclass",
+          "Auto __init__ and __repr__"
+        ],
+        [
+          "isinstance(d, Animal)",
+          "Type check"
+        ]
+      ]
+    },
+    {
+      "title": "Errors",
+      "rows": [
+        [
+          "try: ... except ValueError as e: ...",
+          "Catch one error type"
+        ],
+        [
+          "except (KeyError, IndexError):",
+          "Catch several"
+        ],
+        [
+          "else: ...  finally: ...",
+          "If no error, always"
+        ],
+        [
+          "raise ValueError(\"bad input\")",
+          "Raise an error"
+        ],
+        [
+          "class MyError(Exception): pass",
+          "Custom error"
+        ]
+      ]
+    },
+    {
+      "title": "Files and JSON",
+      "rows": [
+        [
+          "with open(\"f.txt\") as f: text = f.read()",
+          "Read a file"
+        ],
+        [
+          "with open(\"f.txt\", \"w\") as f: f.write(s)",
+          "Write a file"
+        ],
+        [
+          "Path(\"data\") / \"f.csv\"",
+          "Paths with pathlib"
+        ],
+        [
+          "json.loads(s)  json.dumps(obj)",
+          "Text to object and back"
+        ],
+        [
+          "json.load(f)  json.dump(obj, f)",
+          "Read and write JSON files"
+        ]
+      ]
+    },
+    {
+      "title": "Built-ins",
+      "rows": [
+        [
+          "len(x)  type(x)",
+          "Length, type"
+        ],
+        [
+          "enumerate(items, start=1)",
+          "Index and value"
+        ],
+        [
+          "map(fn, items)  filter(fn, items)",
+          "Transform, keep"
+        ],
+        [
+          "any(flags)  all(flags)",
+          "Any true, all true"
+        ],
+        [
+          "sum(nums)  min(nums)  max(nums)",
+          "Aggregate"
+        ],
+        [
+          "range(0, 10, 2)",
+          "0, 2, 4, 6, 8"
+        ]
+      ]
+    },
+    {
+      "title": "Generators",
+      "rows": [
+        [
+          "def count(n): yield from range(n)",
+          "Generator function"
+        ],
+        [
+          "(x * x for x in nums)",
+          "Generator expression"
+        ],
+        [
+          "next(gen)",
+          "Next value"
+        ],
+        [
+          "itertools.islice(gen, 5)",
+          "First 5 lazily"
+        ]
+      ]
+    },
+    {
+      "title": "Async",
+      "rows": [
+        [
+          "async def fetch():",
+          "Coroutine"
+        ],
+        [
+          "await asyncio.sleep(1)",
+          "Wait without blocking"
+        ],
+        [
+          "await asyncio.gather(a(), b())",
+          "Run together"
+        ],
+        [
+          "asyncio.run(main())",
+          "Start the event loop"
+        ]
+      ]
+    }
+  ]
+}

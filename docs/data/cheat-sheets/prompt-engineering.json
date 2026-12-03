@@ -1,0 +1,277 @@
+{
+  "title": "Prompt engineering",
+  "subtitle": "Techniques for getting better results from LLMs",
+  "reviewed": "2026-12",
+  "color": "#D946EF",
+  "style": "text",
+  "sections": [
+    {
+      "title": "Core principles",
+      "rows": [
+        [
+          "Be specific and unambiguous",
+          "Say exactly what you want"
+        ],
+        [
+          "Give context and background",
+          "Who, what, why"
+        ],
+        [
+          "State the output format",
+          "Table, JSON, bullets, length"
+        ],
+        [
+          "Show an example",
+          "Beats a long description"
+        ],
+        [
+          "Name the audience and tone",
+          "\"for a new starter, friendly\""
+        ],
+        [
+          "Iterate",
+          "Refine the prompt, not just the answer"
+        ]
+      ]
+    },
+    {
+      "title": "Roles",
+      "rows": [
+        [
+          "\"You are an experienced [role]...\"",
+          "Sets expertise and vocabulary"
+        ],
+        [
+          "\"You are a strict code reviewer...\"",
+          "Sets the standard to judge by"
+        ],
+        [
+          "\"Explain this as a teacher to a beginner\"",
+          "Sets the level"
+        ]
+      ]
+    },
+    {
+      "title": "Reasoning",
+      "rows": [
+        [
+          "\"Think it through step by step\"",
+          "Better on maths and logic"
+        ],
+        [
+          "\"First..., then..., finally...\"",
+          "Fix the order of work"
+        ],
+        [
+          "\"Before answering, list your assumptions\"",
+          "Surfaces hidden guesses"
+        ],
+        [
+          "\"Show your working\"",
+          "Lets you check the logic"
+        ]
+      ]
+    },
+    {
+      "title": "Examples (few-shot)",
+      "rows": [
+        [
+          "Input: [example 1]  Output: [result 1]",
+          "Show the pattern"
+        ],
+        [
+          "Input: [example 2]  Output: [result 2]",
+          "2 to 5 examples is usually enough"
+        ],
+        [
+          "Input: [your input]  Output:",
+          "Let the model continue"
+        ],
+        [
+          "Vary your examples",
+          "So it learns the rule, not the example"
+        ]
+      ]
+    },
+    {
+      "title": "Output format",
+      "rows": [
+        [
+          "\"Respond in JSON with keys a, b, c\"",
+          "Machine-readable"
+        ],
+        [
+          "\"Use a markdown table\"",
+          "Easy to compare"
+        ],
+        [
+          "\"Exactly 5 bullet points\"",
+          "Fixed size"
+        ],
+        [
+          "\"Under 100 words\"",
+          "Fixed length"
+        ],
+        [
+          "\"Return only the code\"",
+          "No extra prose"
+        ]
+      ]
+    },
+    {
+      "title": "Single tasks (zero-shot)",
+      "rows": [
+        [
+          "\"Classify as positive, negative or neutral:\"",
+          "Classify"
+        ],
+        [
+          "\"Summarise in one sentence:\"",
+          "Summarise"
+        ],
+        [
+          "\"Extract every name and date as a list:\"",
+          "Extract"
+        ],
+        [
+          "\"Rewrite in plain English:\"",
+          "Rewrite"
+        ],
+        [
+          "\"Translate into formal French:\"",
+          "Translate"
+        ]
+      ]
+    },
+    {
+      "title": "Context",
+      "rows": [
+        [
+          "Paste the data or document in",
+          "Ground the answer in it"
+        ],
+        [
+          "Wrap it in tags: <doc>...</doc>",
+          "Separate it from instructions"
+        ],
+        [
+          "\"The goal is [goal]\"",
+          "So trade-offs go your way"
+        ],
+        [
+          "\"Constraints: [limits]\"",
+          "Budget, tools, deadlines"
+        ],
+        [
+          "\"Only use the document above\"",
+          "Cuts made-up facts"
+        ]
+      ]
+    },
+    {
+      "title": "Check the answer",
+      "rows": [
+        [
+          "\"Give 3 different approaches\"",
+          "More options to choose from"
+        ],
+        [
+          "\"What are the pros and cons?\"",
+          "Balance"
+        ],
+        [
+          "\"Check your answer for errors\"",
+          "Catches slips"
+        ],
+        [
+          "\"What could go wrong?\"",
+          "Finds risks"
+        ],
+        [
+          "\"Say if you are unsure\"",
+          "Honest uncertainty"
+        ]
+      ]
+    },
+    {
+      "title": "Break it down",
+      "rows": [
+        [
+          "\"Split this into subtasks\"",
+          "Plan first"
+        ],
+        [
+          "\"Do step 1 only, then stop\"",
+          "Review as you go"
+        ],
+        [
+          "Chain prompts",
+          "Output of one feeds the next"
+        ]
+      ]
+    },
+    {
+      "title": "Say what to avoid",
+      "rows": [
+        [
+          "\"Do not include [X]\"",
+          "Exclude something"
+        ],
+        [
+          "\"Skip the introduction\"",
+          "Get to the point"
+        ],
+        [
+          "\"Prose, no bullet points\"",
+          "Control the shape"
+        ],
+        [
+          "Pair every \"don't\" with a \"do\"",
+          "Models follow positives better"
+        ]
+      ]
+    },
+    {
+      "title": "System prompts (API)",
+      "rows": [
+        [
+          "system: \"You are a [role]...\"",
+          "Applies to the whole chat"
+        ],
+        [
+          "system: \"Always reply in JSON\"",
+          "Fixed format"
+        ],
+        [
+          "system: \"Reply in British English\"",
+          "Fixed style"
+        ],
+        [
+          "system: \"Never discuss [topic]\"",
+          "Guardrails"
+        ]
+      ]
+    },
+    {
+      "title": "Settings",
+      "rows": [
+        [
+          "Temperature low (0 to 0.3)",
+          "Focused, repeatable"
+        ],
+        [
+          "Temperature high (0.7 to 1)",
+          "Varied, creative"
+        ],
+        [
+          "Max tokens",
+          "Caps the length"
+        ],
+        [
+          "Structured outputs / JSON mode",
+          "Valid JSON every time, where offered"
+        ]
+      ]
+    }
+  ]
+}

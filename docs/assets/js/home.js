@@ -5,6 +5,7 @@
 
 import { TOOLS, href, escapeHtml } from './shell.js';
 import { knokNumber } from './knok.js';
+import { SHEETS } from './sheets-list.js';
 
 const $ = sel => document.querySelector(sel);
 const grid = $('#toolGrid');
@@ -21,7 +22,9 @@ grid.innerHTML = TOOLS.map(t => `
     <div class="meta">
       ${t.data
         ? `<span class="count-slot"><span class="knok"></span><span class="knok-unit"></span></span>`
-        : `<code class="sample">${escapeHtml(t.sample)}</code>`}
+        : t.sheets
+          ? `<span class="count-slot"><span class="knok">${knokNumber(SHEETS.length)}</span><span class="knok-unit">${t.unit}</span></span>`
+          : `<code class="sample">${escapeHtml(t.sample)}</code>`}
       <span class="go">Open ${ARROW}</span>
     </div>
   </a>`).join('');

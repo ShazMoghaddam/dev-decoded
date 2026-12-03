@@ -1,0 +1,192 @@
+{
+  "title": "Python for everything",
+  "subtitle": "The libraries behind modern data science, machine learning and development",
+  "reviewed": "2026-12",
+  "color": "#0D9488",
+  "style": "text",
+  "sections": [
+    {
+      "title": "Data and machine learning",
+      "rows": [
+        [
+          "pandas",
+          "Tables and data wrangling"
+        ],
+        [
+          "Polars",
+          "Fast DataFrames for big data"
+        ],
+        [
+          "NumPy",
+          "Arrays and numerical computing"
+        ],
+        [
+          "scikit-learn",
+          "Classic machine learning"
+        ],
+        [
+          "XGBoost  LightGBM",
+          "Gradient boosting"
+        ],
+        [
+          "PyTorch",
+          "Deep learning research and production"
+        ],
+        [
+          "TensorFlow  Keras",
+          "Deep learning"
+        ]
+      ]
+    },
+    {
+      "title": "Visualisation",
+      "rows": [
+        [
+          "Matplotlib",
+          "The foundation for charts"
+        ],
+        [
+          "Seaborn",
+          "Statistical charts"
+        ],
+        [
+          "Plotly",
+          "Interactive charts"
+        ],
+        [
+          "Altair",
+          "Declarative charts"
+        ],
+        [
+          "Bezel Charts",
+          "Clean SVG charts from pandas"
+        ],
+        [
+          "Streamlit  Dash",
+          "Data apps and dashboards"
+        ]
+      ]
+    },
+    {
+      "title": "Web and APIs",
+      "rows": [
+        [
+          "FastAPI",
+          "Fast, typed APIs"
+        ],
+        [
+          "Django",
+          "Full-featured web platform"
+        ],
+        [
+          "Flask",
+          "Lightweight web apps"
+        ],
+        [
+          "Requests",
+          "Simple HTTP calls"
+        ],
+        [
+          "HTTPX",
+          "HTTP with async support"
+        ],
+        [
+          "Pydantic",
+          "Data validation with types"
+        ]
+      ]
+    },
+    {
+      "title": "Scraping and automation",
+      "rows": [
+        [
+          "Beautiful Soup",
+          "Parse HTML"
+        ],
+        [
+          "Scrapy",
+          "Large-scale crawling"
+        ],
+        [
+          "Playwright",
+          "Browser automation and testing"
+        ],
+        [
+          "Selenium",
+          "Browser automation"
+        ]
+      ]
+    },
+    {
+      "title": "Databases and jobs",
+      "rows": [
+        [
+          "SQLAlchemy",
+          "Database toolkit and ORM"
+        ],
+        [
+          "DuckDB",
+          "Fast SQL on local files"
+        ],
+        [
+          "redis-py",
+          "Redis client"
+        ],
+        [
+          "Celery",
+          "Background task queues"
+        ]
+      ]
+    },
+    {
+      "title": "NLP and AI",
+      "rows": [
+        [
+          "Transformers (Hugging Face)",
+          "Pretrained models"
+        ],
+        [
+          "spaCy",
+          "Production NLP"
+        ],
+        [
+          "NLTK",
+          "NLP for learning and research"
+        ],
+        [
+          "LangChain",
+          "LLM apps and agents"
+        ],
+        [
+          "LlamaIndex",
+          "RAG over your documents"
+        ],
+        [
+          "anthropic  openai",
+          "Official LLM API clients"
+        ]
+      ]
+    },
+    {
+      "title": "Tooling",
+      "rows": [
+        [
+          "uv",
+          "Fast installs and environments"
+        ],
+        [
+          "Ruff",
+          "Fast linting and formatting"
+        ],
+        [
+          "pytest",
+          "Testing"
+        ],
+        [
+          "Jupyter",
+          "Notebooks"
+        ]
+      ]
+    }
+  ]
+}

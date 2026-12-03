@@ -1,0 +1,309 @@
+{
+  "title": "SQL",
+  "subtitle": "Queries, joins, aggregations, window functions and schema design",
+  "reviewed": "2026-12",
+  "color": "#F59E0B",
+  "style": "code",
+  "sections": [
+    {
+      "title": "Select and filter",
+      "rows": [
+        [
+          "SELECT col1, col2 FROM t;",
+          "Pick columns"
+        ],
+        [
+          "SELECT DISTINCT col FROM t;",
+          "Unique values"
+        ],
+        [
+          "WHERE price > 10 AND stock > 0",
+          "Combine conditions"
+        ],
+        [
+          "WHERE col BETWEEN 1 AND 5",
+          "Inclusive range"
+        ],
+        [
+          "WHERE col IN ('a', 'b')",
+          "Match a list"
+        ],
+        [
+          "WHERE name LIKE 'Sh%'",
+          "% any text, _ one character"
+        ]
+      ]
+    },
+    {
+      "title": "Sort and limit",
+      "rows": [
+        [
+          "ORDER BY col DESC",
+          "Sort high to low"
+        ],
+        [
+          "ORDER BY col1, col2 DESC",
+          "Sort by several columns"
+        ],
+        [
+          "LIMIT 10 OFFSET 20",
+          "Rows 21 to 30"
+        ],
+        [
+          "FETCH FIRST 10 ROWS ONLY",
+          "Standard SQL limit"
+        ]
+      ]
+    },
+    {
+      "title": "Joins",
+      "rows": [
+        [
+          "INNER JOIN t2 ON t1.id = t2.t1_id",
+          "Only matching rows"
+        ],
+        [
+          "LEFT JOIN t2 ON t1.id = t2.t1_id",
+          "All of t1, matches from t2"
+        ],
+        [
+          "RIGHT JOIN t2 ON ...",
+          "All of t2, matches from t1"
+        ],
+        [
+          "FULL OUTER JOIN t2 ON ...",
+          "Everything from both"
+        ],
+        [
+          "CROSS JOIN t2",
+          "Every combination"
+        ],
+        [
+          "FROM emp e JOIN emp m ON e.mgr_id = m.id",
+          "Self join"
+        ]
+      ]
+    },
+    {
+      "title": "Aggregate",
+      "rows": [
+        [
+          "COUNT(*)  COUNT(DISTINCT col)",
+          "Rows, unique values"
+        ],
+        [
+          "SUM(col)  AVG(col)",
+          "Total, average"
+        ],
+        [
+          "MIN(col)  MAX(col)",
+          "Smallest, largest"
+        ],
+        [
+          "GROUP BY region, year",
+          "One row per group"
+        ],
+        [
+          "HAVING COUNT(*) > 5",
+          "Filter groups, after GROUP BY"
+        ]
+      ]
+    },
+    {
+      "title": "Subqueries and CTEs",
+      "rows": [
+        [
+          "WHERE id IN (SELECT id FROM vip)",
+          "Subquery"
+        ],
+        [
+          "WITH totals AS (SELECT id, SUM(v) AS total FROM orders GROUP BY id)",
+          "Name a query (CTE)"
+        ],
+        [
+          "SELECT * FROM totals WHERE total > 100;",
+          "Use it like a table"
+        ],
+        [
+          "WHERE EXISTS (SELECT 1 FROM t2 WHERE t2.id = t.id)",
+          "True if any row exists"
+        ]
+      ]
+    },
+    {
+      "title": "Window functions",
+      "rows": [
+        [
+          "ROW_NUMBER() OVER (ORDER BY col)",
+          "Numbers rows 1, 2, 3 in order"
+        ],
+        [
+          "RANK() OVER (ORDER BY score DESC)",
+          "Ties share a rank, gaps after"
+        ],
+        [
+          "DENSE_RANK() OVER (...)",
+          "Ties share a rank, no gaps"
+        ],
+        [
+          "LAG(col) OVER (ORDER BY date)",
+          "Previous row's value"
+        ],
+        [
+          "LEAD(col) OVER (ORDER BY date)",
+          "Next row's value"
+        ],
+        [
+          "SUM(v) OVER (PARTITION BY id ORDER BY d)",
+          "Running total per group"
+        ]
+      ]
+    },
+    {
+      "title": "Nulls",
+      "rows": [
+        [
+          "WHERE col IS NULL",
+          "Never = NULL"
+        ],
+        [
+          "COALESCE(col, 0)",
+          "First value that isn't null"
+        ],
+        [
+          "NULLIF(col, 0)",
+          "Null if equal, avoids divide by zero"
+        ],
+        [
+          "col IS DISTINCT FROM other",
+          "Null-safe \"not equal\""
+        ]
+      ]
+    },
+    {
+      "title": "Text",
+      "rows": [
+        [
+          "UPPER(col)  LOWER(col)",
+          "Change case"
+        ],
+        [
+          "TRIM(col)",
+          "Strip spaces"
+        ],
+        [
+          "SUBSTRING(col FROM 1 FOR 5)",
+          "First 5 characters"
+        ],
+        [
+          "CONCAT(first, ' ', last)",
+          "Join text"
+        ],
+        [
+          "REPLACE(col, 'old', 'new')",
+          "Replace text"
+        ],
+        [
+          "LENGTH(col)",
+          "Characters (LEN in SQL Server)"
+        ]
+      ]
+    },
+    {
+      "title": "Dates",
+      "rows": [
+        [
+          "CURRENT_DATE  CURRENT_TIMESTAMP",
+          "Today, now"
+        ],
+        [
+          "DATE_TRUNC('month', created_at)",
+          "Start of the month (Postgres)"
+        ],
+        [
+          "EXTRACT(YEAR FROM created_at)",
+          "One part of a date"
+        ],
+        [
+          "created_at + INTERVAL '7 days'",
+          "Add time (Postgres)"
+        ],
+        [
+          "strftime('%Y-%m', created_at)",
+          "Format (SQLite)"
+        ]
+      ]
+    },
+    {
+      "title": "Change data",
+      "rows": [
+        [
+          "INSERT INTO t (a, b) VALUES ('x', 1);",
+          "Add a row"
+        ],
+        [
+          "INSERT INTO t SELECT * FROM staging;",
+          "Copy rows in"
+        ],
+        [
+          "UPDATE t SET col = 1 WHERE id = 7;",
+          "Always add a WHERE"
+        ],
+        [
+          "DELETE FROM t WHERE id = 7;",
+          "Always add a WHERE"
+        ],
+        [
+          "TRUNCATE TABLE t;",
+          "Empty a table fast"
+        ]
+      ]
+    },
+    {
+      "title": "Schema",
+      "rows": [
+        [
+          "CREATE TABLE t (id INT PRIMARY KEY, name VARCHAR(100) NOT NULL);",
+          "New table"
+        ],
+        [
+          "price DECIMAL(10,2) DEFAULT 0",
+          "Money-safe number column"
+        ],
+        [
+          "ALTER TABLE t ADD COLUMN note TEXT;",
+          "Add a column"
+        ],
+        [
+          "CREATE INDEX idx_t_col ON t (col);",
+          "Speed up lookups"
+        ],
+        [
+          "DROP TABLE t;",
+          "Delete a table"
+        ]
+      ]
+    },
+    {
+      "title": "Performance",
+      "rows": [
+        [
+          "EXPLAIN SELECT ...",
+          "Show the query plan"
+        ],
+        [
+          "EXPLAIN ANALYZE SELECT ...",
+          "Run it and time each step"
+        ],
+        [
+          "SELECT only the columns you need",
+          "Not SELECT *"
+        ],
+        [
+          "Index columns used in WHERE and JOIN",
+          "Biggest easy win"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en-GB" data-root="../" data-page="cheat-sheets">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat sheets, decoded</title>
+<meta name="description" content="Free one-page cheat sheets for Python, pandas, SQL, Git, NumPy, Matplotlib and Seaborn, prompt engineering, AI tools and Mac shortcuts. View online or download the PDF.">
+<meta name="author" content="Shaz Moghaddam">
+<meta name="theme-color" content="#EFEFE9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1013" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://shazmoghaddam.github.io/dev-decoded/cheat-sheets/">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="dev, decoded.">
+<meta property="og:title" content="Cheat sheets, decoded">
+<meta property="og:description" content="Free one-page cheat sheets for Python, pandas, SQL, Git, NumPy, Matplotlib and Seaborn, prompt engineering, AI tools and Mac shortcuts. View online or download the PDF.">
+<meta property="og:url" content="https://shazmoghaddam.github.io/dev-decoded/cheat-sheets/">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+  // Set the theme before first paint: the visitor's choice, else the device's.
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem('dd-theme'); } catch (e) {}
+    document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  })();
+</script>
+<link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/decoded.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<nav id="site-nav"></nav>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Printable references</p>
+    <h1>Cheat sheets,<br>decoded<span class="dot">.</span></h1>
+    <p class="lede">One page each for the tools data scientists and developers use every day. Read them here, search them, or download the PDF and pin it next to your screen.</p>
+  </div>
+</header>
+
+<main class="tools" id="content">
+  <div class="wrap">
+    <h2 class="sr-only">All cheat sheets</h2>
+    <div class="tool-grid" id="sheetGallery"><p class="loading">Loading&#8230;</p></div>
+    <noscript><p class="wrap loading">This page needs JavaScript to search and filter. Turn it on and refresh.</p></noscript>
+  </div>
+</main>
+
+<footer id="site-footer"></footer>
+<script type="module" src="../assets/js/shell.js"></script>
+<script type="module" src="../assets/js/sheets.js"></script>
+</body>
+</html>

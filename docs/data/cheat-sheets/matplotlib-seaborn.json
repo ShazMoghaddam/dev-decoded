@@ -1,0 +1,309 @@
+{
+  "title": "Matplotlib & Seaborn",
+  "subtitle": "Charts, styling and layout for data visualisation",
+  "reviewed": "2026-12",
+  "color": "#16A34A",
+  "style": "code",
+  "sections": [
+    {
+      "title": "Figure and axes",
+      "rows": [
+        [
+          "fig, ax = plt.subplots()",
+          "One chart"
+        ],
+        [
+          "fig, axes = plt.subplots(2, 2)",
+          "Grid of charts"
+        ],
+        [
+          "fig, ax = plt.subplots(figsize=(10, 6))",
+          "Size in inches"
+        ],
+        [
+          "fig.suptitle('Main title')",
+          "Title over all charts"
+        ],
+        [
+          "fig.tight_layout()",
+          "Stop labels overlapping"
+        ],
+        [
+          "plt.show()",
+          "Display"
+        ]
+      ]
+    },
+    {
+      "title": "Line and scatter",
+      "rows": [
+        [
+          "ax.plot(x, y)",
+          "Line"
+        ],
+        [
+          "ax.plot(x, y, '--', lw=2, marker='o')",
+          "Dashed, thick, with markers"
+        ],
+        [
+          "ax.plot(x, y1, label='A')",
+          "Label it for the legend"
+        ],
+        [
+          "ax.scatter(x, y, c=z, cmap='viridis')",
+          "Colour points by a value"
+        ],
+        [
+          "ax.fill_between(x, low, high, alpha=.3)",
+          "Shade a band"
+        ]
+      ]
+    },
+    {
+      "title": "Bars and histograms",
+      "rows": [
+        [
+          "ax.bar(x, height)  ax.barh(y, width)",
+          "Vertical, horizontal bars"
+        ],
+        [
+          "ax.bar(x, y2, bottom=y1)",
+          "Stacked bars"
+        ],
+        [
+          "ax.hist(data, bins=30)",
+          "Histogram"
+        ],
+        [
+          "ax.hist(data, bins=30, density=True)",
+          "As a probability density"
+        ],
+        [
+          "ax.hist2d(x, y, bins=20)",
+          "2D histogram"
+        ]
+      ]
+    },
+    {
+      "title": "Labels and notes",
+      "rows": [
+        [
+          "ax.set(title='Title', xlabel='X', ylabel='Y')",
+          "All labels at once"
+        ],
+        [
+          "ax.legend(loc='upper right')",
+          "Show the legend"
+        ],
+        [
+          "ax.annotate('peak', xy=(x, y), xytext=(x2, y2), arrowprops={})",
+          "Label a point with an arrow"
+        ],
+        [
+          "ax.axhline(0, color='k')  ax.axvline(5)",
+          "Reference lines"
+        ],
+        [
+          "ax.bar_label(bars)",
+          "Values on bars"
+        ]
+      ]
+    },
+    {
+      "title": "Axes",
+      "rows": [
+        [
+          "ax.set_xlim(0, 10)  ax.set_ylim(-1, 1)",
+          "Ranges"
+        ],
+        [
+          "ax.set_xticks([0, 5, 10], ['a', 'b', 'c'])",
+          "Tick positions and labels"
+        ],
+        [
+          "ax.tick_params(axis='x', rotation=45)",
+          "Rotate tick labels"
+        ],
+        [
+          "ax.set_yscale('log')",
+          "Log scale"
+        ],
+        [
+          "ax.invert_yaxis()",
+          "Flip the y axis"
+        ],
+        [
+          "ax.set_aspect('equal')",
+          "Square units"
+        ]
+      ]
+    },
+    {
+      "title": "Style and colour",
+      "rows": [
+        [
+          "plt.style.use('ggplot')",
+          "Built-in style"
+        ],
+        [
+          "plt.style.use('seaborn-v0_8-whitegrid')",
+          "Seaborn look in Matplotlib"
+        ],
+        [
+          "sns.set_theme(style='whitegrid')",
+          "Seaborn theme for everything"
+        ],
+        [
+          "plt.colormaps['viridis']",
+          "Get a colour map"
+        ],
+        [
+          "ax.spines[['top', 'right']].set_visible(False)",
+          "Clean box"
+        ]
+      ]
+    },
+    {
+      "title": "Seaborn: distributions",
+      "rows": [
+        [
+          "sns.histplot(df, x='col', kde=True)",
+          "Histogram with a curve"
+        ],
+        [
+          "sns.kdeplot(df, x='col', hue='group')",
+          "Density per group"
+        ],
+        [
+          "sns.boxplot(df, x='cat', y='val')",
+          "Box plot"
+        ],
+        [
+          "sns.violinplot(df, x='cat', y='val')",
+          "Violin plot"
+        ],
+        [
+          "sns.ecdfplot(df, x='col')",
+          "Cumulative distribution"
+        ]
+      ]
+    },
+    {
+      "title": "Seaborn: categories",
+      "rows": [
+        [
+          "sns.barplot(df, x='cat', y='val')",
+          "Mean with error bars"
+        ],
+        [
+          "sns.countplot(df, x='cat')",
+          "Count per category"
+        ],
+        [
+          "sns.pointplot(df, x='cat', y='val')",
+          "Point estimates"
+        ],
+        [
+          "sns.swarmplot(df, x='cat', y='val')",
+          "Every point, no overlap"
+        ],
+        [
+          "sns.catplot(df, x='x', y='y', col='facet', kind='box')",
+          "One chart per facet"
+        ]
+      ]
+    },
+    {
+      "title": "Seaborn: relationships",
+      "rows": [
+        [
+          "sns.scatterplot(df, x='a', y='b', hue='c')",
+          "Scatter, coloured"
+        ],
+        [
+          "sns.lineplot(df, x='a', y='b')",
+          "Line with a confidence band"
+        ],
+        [
+          "sns.regplot(df, x='a', y='b')",
+          "Scatter with a fitted line"
+        ],
+        [
+          "sns.relplot(df, x='a', y='b', col='facet')",
+          "One chart per facet"
+        ],
+        [
+          "sns.pairplot(df, hue='target')",
+          "Every pair of columns"
+        ]
+      ]
+    },
+    {
+      "title": "Heatmaps",
+      "rows": [
+        [
+          "sns.heatmap(df.corr(numeric_only=True))",
+          "Correlation heatmap"
+        ],
+        [
+          "sns.heatmap(data, annot=True, fmt='.2f')",
+          "With values"
+        ],
+        [
+          "sns.heatmap(data, cmap='coolwarm', center=0)",
+          "Diverging colours"
+        ],
+        [
+          "sns.clustermap(df.corr(numeric_only=True))",
+          "Clustered heatmap"
+        ]
+      ]
+    },
+    {
+      "title": "Layout",
+      "rows": [
+        [
+          "axes[0, 1].plot(x, y)",
+          "Draw in one cell of a grid"
+        ],
+        [
+          "gs = fig.add_gridspec(2, 3)",
+          "Custom grid"
+        ],
+        [
+          "ax = fig.add_subplot(gs[0, :2])",
+          "Span two columns"
+        ],
+        [
+          "fig, axes = plt.subplots(2, 2, sharex=True)",
+          "Share an axis"
+        ],
+        [
+          "fig.subplots_adjust(hspace=0.4)",
+          "Gap between rows"
+        ]
+      ]
+    },
+    {
+      "title": "Save",
+      "rows": [
+        [
+          "fig.savefig('out.png', dpi=300, bbox_inches='tight')",
+          "Sharp PNG, no cut-off labels"
+        ],
+        [
+          "fig.savefig('out.svg')",
+          "Vector, for the web"
+        ],
+        [
+          "fig.savefig('out.pdf')",
+          "Vector, for print"
+        ],
+        [
+          "fig.savefig('out.png', transparent=True)",
+          "No background"
+        ]
+      ]
+    }
+  ]
+}
