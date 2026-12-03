@@ -29,6 +29,15 @@
   })();
 </script>
 <link rel="preload" href="./assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="./assets/js/shell.js">
+<link rel="modulepreload" href="./assets/js/tools.js">
+<link rel="modulepreload" href="./assets/js/home.js">
+<link rel="modulepreload" href="./assets/js/knok.js">
+<link rel="modulepreload" href="./assets/js/sheets-list.js">
+<link rel="preload" href="./data/acronyms.json" as="fetch" crossorigin>
+<link rel="preload" href="./data/status-codes.json" as="fetch" crossorigin>
+<link rel="preload" href="./data/headers.json" as="fetch" crossorigin>
+<link rel="preload" href="./data/exceptions.json" as="fetch" crossorigin>
 <link rel="stylesheet" href="./assets/css/decoded.css">
 </head>
 <body>
@@ -38,7 +47,7 @@
 <header class="hero home-hero">
   <div class="wrap">
     <p class="eyebrow">A developer's field kit</p>
-    <h1>dev,<br>decoded<span class="dot">.</span></h1>
+    <h1><span class="serif">dev,</span><br>decoded<span class="dot">.</span></h1>
     <p class="lede">Plain-English guides and tools for the things developers look up every day: <strong><span id="homeTotal">500+</span> entries</strong> on acronyms, HTTP status codes and headers and Python errors, cron and regex explainers, and ten printable cheat sheets. Free, fast and open source.</p>
     <div class="home-search search" role="search">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
