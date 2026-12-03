@@ -1,8 +1,19 @@
 {
   "name": "dev-decoded",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "description": "Plain-English field guides and tools for developers: tech acronyms, HTTP status codes, HTTP headers, Python exceptions, cron, regex and cheat sheets.",
+  "keywords": [
+    "developer-tools",
+    "cheat-sheet",
+    "http-status-codes",
+    "http-headers",
+    "python-exceptions",
+    "cron",
+    "regex",
+    "acronyms",
+    "github-pages"
+  ],
   "author": "Shaz Moghaddam (https://shazmoghaddam.github.io/)",
   "license": "MIT",
   "homepage": "https://shazmoghaddam.github.io/dev-decoded/",
@@ -19,7 +30,8 @@
     "test": "node --test tests/*.test.mjs",
     "test:unit": "node --test tests/data.test.mjs tests/sheets.test.mjs tests/cron.test.mjs tests/regex.test.mjs",
     "test:site": "node --test tests/site.test.mjs",
-    "build:pdfs": "node scripts/build-pdfs.mjs"
+    "build:pdfs": "node scripts/build-pdfs.mjs",
+    "build:assets": "node assets/build.mjs"
   },
   "devDependencies": {
     "playwright": "1.65.2"

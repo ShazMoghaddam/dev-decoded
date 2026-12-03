@@ -1,0 +1,23 @@
+name: Bug
+description: A page doesn't work as it should
+labels: [bug]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      placeholder: https://shazmoghaddam.github.io/dev-decoded/cron/
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: For cron and regex, include the expression you typed
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      placeholder: Safari on iPhone, Chrome 140 on Windows
