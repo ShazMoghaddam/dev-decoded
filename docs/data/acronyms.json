@@ -1,0 +1,1549 @@
+{
+  "reviewed": "2026-12",
+  "featured": {
+    "id": "interview",
+    "label": "Interview essentials",
+    "terms": [
+      "KPI",
+      "ROI",
+      "MVP",
+      "POC",
+      "PMF",
+      "API",
+      "CI/CD",
+      "LLM",
+      "RAG",
+      "MLOps",
+      "SaaS",
+      "B2B"
+    ]
+  },
+  "demo": [
+    {
+      "term": "RAG",
+      "gloss": "Retrieval-Augmented Generation"
+    },
+    {
+      "term": "K8s",
+      "gloss": "Kubernetes"
+    },
+    {
+      "term": "CI/CD",
+      "gloss": "Continuous Integration / Delivery"
+    },
+    {
+      "term": "TAM",
+      "gloss": "Total Addressable Market"
+    },
+    {
+      "term": "OAuth",
+      "gloss": "Open Authorization"
+    },
+    {
+      "term": "MRR",
+      "gloss": "Monthly Recurring Revenue"
+    },
+    {
+      "term": "LLM",
+      "gloss": "Large Language Model"
+    }
+  ],
+  "categories": [
+    {
+      "id": "prog",
+      "name": "Programming & Software Development",
+      "short": "Programming",
+      "color": "#2563EB",
+      "items": [
+        {
+          "term": "CI/CD",
+          "label": "Continuous Integration / Continuous Delivery (or Deployment)",
+          "detail": "Automating testing and releasing software"
+        },
+        {
+          "term": "API",
+          "label": "Application Programming Interface",
+          "detail": "Lets different software systems talk to each other"
+        },
+        {
+          "term": "SDK",
+          "label": "Software Development Kit",
+          "detail": "Tools for building applications for a platform"
+        },
+        {
+          "term": "IDE",
+          "label": "Integrated Development Environment",
+          "detail": "Software for writing and debugging code"
+        },
+        {
+          "term": "CLI",
+          "label": "Command-Line Interface",
+          "detail": "Controlling software through typed commands"
+        },
+        {
+          "term": "GUI",
+          "label": "Graphical User Interface",
+          "detail": "Visual interface users interact with"
+        },
+        {
+          "term": "UI",
+          "label": "User Interface",
+          "detail": "What the user sees and interacts with"
+        },
+        {
+          "term": "UX",
+          "label": "User Experience",
+          "detail": "How easy and enjoyable a product is to use"
+        },
+        {
+          "term": "DB",
+          "label": "Database",
+          "detail": "Where application data is stored"
+        },
+        {
+          "term": "SQL",
+          "label": "Structured Query Language",
+          "detail": "Language used to work with databases"
+        },
+        {
+          "term": "CRUD",
+          "label": "Create, Read, Update, Delete",
+          "detail": "The basic database operations"
+        },
+        {
+          "term": "OOP",
+          "label": "Object-Oriented Programming",
+          "detail": "Programming built around objects and classes"
+        },
+        {
+          "term": "MVC",
+          "label": "Model-View-Controller",
+          "detail": "A common software architecture pattern"
+        },
+        {
+          "term": "ORM",
+          "label": "Object-Relational Mapping",
+          "detail": "Connects programming objects with databases"
+        },
+        {
+          "term": "JSON",
+          "label": "JavaScript Object Notation",
+          "detail": "Common format for exchanging data"
+        },
+        {
+          "term": "XML",
+          "label": "Extensible Markup Language",
+          "detail": "Another structured data format"
+        },
+        {
+          "term": "HTML",
+          "label": "HyperText Markup Language",
+          "detail": "The structure of web pages"
+        },
+        {
+          "term": "CSS",
+          "label": "Cascading Style Sheets",
+          "detail": "Styling and layout for web pages"
+        },
+        {
+          "term": "TS",
+          "label": "TypeScript",
+          "detail": "JavaScript with static typing added"
+        },
+        {
+          "term": "YAML",
+          "label": "YAML Ain't Markup Language",
+          "detail": "Human-readable format for config and data"
+        },
+        {
+          "term": "HTTP",
+          "label": "Hypertext Transfer Protocol",
+          "detail": "Protocol used for web communication"
+        },
+        {
+          "term": "REST",
+          "label": "Representational State Transfer",
+          "detail": "A common approach for designing APIs"
+        },
+        {
+          "term": "GraphQL",
+          "label": "Graph Query Language (informal)",
+          "detail": "An API query language that fetches exactly what you ask for. The name is not an official acronym"
+        },
+        {
+          "term": "WS",
+          "label": "WebSocket",
+          "detail": "A two-way, real-time connection between client and server"
+        },
+        {
+          "term": "CORS",
+          "label": "Cross-Origin Resource Sharing",
+          "detail": "Browser rules for requests across domains"
+        },
+        {
+          "term": "SPA",
+          "label": "Single Page Application",
+          "detail": "A web app that updates in place without full reloads"
+        },
+        {
+          "term": "SSR",
+          "label": "Server-Side Rendering",
+          "detail": "Pages rendered on the server before they reach the browser"
+        },
+        {
+          "term": "URL",
+          "label": "Uniform Resource Locator",
+          "detail": "A web address"
+        },
+        {
+          "term": "DNS",
+          "label": "Domain Name System",
+          "detail": "Converts domain names into IP addresses"
+        },
+        {
+          "term": "IP",
+          "label": "Internet Protocol",
+          "detail": "Identifies devices on a network"
+        },
+        {
+          "term": "TCP/IP",
+          "label": "Transmission Control Protocol / Internet Protocol",
+          "detail": "The core networking protocols"
+        },
+        {
+          "term": "SSH",
+          "label": "Secure Shell",
+          "detail": "Secure remote access to computers"
+        },
+        {
+          "term": "SSL/TLS",
+          "label": "Secure Sockets Layer / Transport Layer Security",
+          "detail": "Encryption for network communication"
+        },
+        {
+          "term": "DRY",
+          "label": "Don't Repeat Yourself",
+          "detail": "A principle to avoid duplicating code"
+        },
+        {
+          "term": "TDD",
+          "label": "Test-Driven Development",
+          "detail": "Writing the tests before the code"
+        },
+        {
+          "term": "SOLID",
+          "label": "Five object-oriented design principles",
+          "detail": "Guidelines for maintainable OOP code"
+        },
+        {
+          "term": "regex",
+          "label": "Regular Expression",
+          "detail": "A pattern for searching and matching text"
+        },
+        {
+          "term": "UUID",
+          "label": "Universally Unique Identifier",
+          "detail": "A unique ID for records or objects"
+        },
+        {
+          "term": "VCS",
+          "label": "Version Control System",
+          "detail": "Tracks changes to code, e.g. Git"
+        },
+        {
+          "term": "CPU",
+          "label": "Central Processing Unit",
+          "detail": "The main processor of a computer"
+        },
+        {
+          "term": "RAM",
+          "label": "Random Access Memory",
+          "detail": "The short-term working memory of a computer"
+        },
+        {
+          "term": "OS",
+          "label": "Operating System",
+          "detail": "Software that runs a computer, e.g. Linux or Windows"
+        },
+        {
+          "term": "JS",
+          "label": "JavaScript",
+          "detail": "The main programming language of the web"
+        },
+        {
+          "term": "SSG",
+          "label": "Static Site Generation",
+          "detail": "Pre-building pages into static files ahead of time"
+        },
+        {
+          "term": "PWA",
+          "label": "Progressive Web App",
+          "detail": "A website that behaves like an installable app"
+        },
+        {
+          "term": "RPC",
+          "label": "Remote Procedure Call",
+          "detail": "Calling code on another machine as if it were local"
+        },
+        {
+          "term": "gRPC",
+          "label": "gRPC Remote Procedure Call",
+          "detail": "A fast, modern RPC framework from Google"
+        },
+        {
+          "term": "ACID",
+          "label": "Atomicity, Consistency, Isolation, Durability",
+          "detail": "Guarantees that keep database transactions reliable"
+        },
+        {
+          "term": "SDLC",
+          "label": "Software Development Life Cycle",
+          "detail": "The stages of building and maintaining software"
+        },
+        {
+          "term": "URI",
+          "label": "Uniform Resource Identifier",
+          "detail": "A name or address that identifies a resource"
+        },
+        {
+          "term": "I/O",
+          "label": "Input / Output",
+          "detail": "Data going into and out of a system"
+        },
+        {
+          "term": "KISS",
+          "label": "Keep It Simple, Stupid",
+          "detail": "Favour the simplest solution that works"
+        },
+        {
+          "term": "YAGNI",
+          "label": "You Aren't Gonna Need It",
+          "detail": "Don't build something until you actually need it"
+        },
+        {
+          "term": "SMTP",
+          "label": "Simple Mail Transfer Protocol",
+          "detail": "The protocol for sending email"
+        },
+        {
+          "term": "FTP",
+          "label": "File Transfer Protocol",
+          "detail": "A protocol for moving files between machines"
+        },
+        {
+          "term": "UTF-8",
+          "label": "Unicode Transformation Format, 8-bit",
+          "detail": "The dominant way text is encoded on the web"
+        },
+        {
+          "term": "SSE",
+          "label": "Server-Sent Events",
+          "detail": "One-way, real-time updates streamed from server to browser"
+        },
+        {
+          "term": "CSR",
+          "label": "Client-Side Rendering",
+          "detail": "Pages built in the browser with JavaScript after loading"
+        },
+        {
+          "term": "WASM",
+          "label": "WebAssembly",
+          "detail": "Fast, compiled code that runs in the browser alongside JavaScript"
+        },
+        {
+          "term": "JIT",
+          "label": "Just-In-Time compilation",
+          "detail": "Compiling code while it runs to make it faster"
+        }
+      ]
+    },
+    {
+      "id": "ai",
+      "name": "AI, Machine Learning & Data",
+      "short": "AI & Data",
+      "color": "#22C55E",
+      "items": [
+        {
+          "term": "AI",
+          "label": "Artificial Intelligence",
+          "detail": "Machines performing intelligent tasks"
+        },
+        {
+          "term": "AGI",
+          "label": "Artificial General Intelligence",
+          "detail": "AI that matches human ability across most tasks"
+        },
+        {
+          "term": "ML",
+          "label": "Machine Learning",
+          "detail": "Systems that learn patterns from data"
+        },
+        {
+          "term": "DL",
+          "label": "Deep Learning",
+          "detail": "Machine learning using neural networks"
+        },
+        {
+          "term": "LLM",
+          "label": "Large Language Model",
+          "detail": "AI model trained on huge amounts of text"
+        },
+        {
+          "term": "NLP",
+          "label": "Natural Language Processing",
+          "detail": "AI that works with human language"
+        },
+        {
+          "term": "CV",
+          "label": "Computer Vision",
+          "detail": "AI that works with images and video"
+        },
+        {
+          "term": "GenAI",
+          "label": "Generative AI",
+          "detail": "AI that generates text, images, code and more"
+        },
+        {
+          "term": "RAG",
+          "label": "Retrieval-Augmented Generation",
+          "detail": "An LLM paired with external knowledge retrieval"
+        },
+        {
+          "term": "RL",
+          "label": "Reinforcement Learning",
+          "detail": "Learning through rewards and penalties"
+        },
+        {
+          "term": "RLHF",
+          "label": "Reinforcement Learning from Human Feedback",
+          "detail": "Tuning a model using human preferences"
+        },
+        {
+          "term": "GPT",
+          "label": "Generative Pre-trained Transformer",
+          "detail": "A transformer-based text generation model"
+        },
+        {
+          "term": "CNN",
+          "label": "Convolutional Neural Network",
+          "detail": "A neural network that excels at images"
+        },
+        {
+          "term": "RNN",
+          "label": "Recurrent Neural Network",
+          "detail": "A neural network for sequences and time series"
+        },
+        {
+          "term": "GAN",
+          "label": "Generative Adversarial Network",
+          "detail": "Two networks compete to generate realistic data"
+        },
+        {
+          "term": "MoE",
+          "label": "Mixture of Experts",
+          "detail": "A model that routes work to specialised sub-networks"
+        },
+        {
+          "term": "OCR",
+          "label": "Optical Character Recognition",
+          "detail": "Turning images of text into actual text"
+        },
+        {
+          "term": "SVM",
+          "label": "Support Vector Machine",
+          "detail": "A classic classification algorithm"
+        },
+        {
+          "term": "KNN",
+          "label": "K-Nearest Neighbors",
+          "detail": "Predicts based on the closest data points"
+        },
+        {
+          "term": "PCA",
+          "label": "Principal Component Analysis",
+          "detail": "Reducing data down to its key dimensions"
+        },
+        {
+          "term": "EDA",
+          "label": "Exploratory Data Analysis",
+          "detail": "Investigating data before modelling"
+        },
+        {
+          "term": "RMSE",
+          "label": "Root Mean Squared Error",
+          "detail": "A common error metric for regression"
+        },
+        {
+          "term": "AUC",
+          "label": "Area Under the Curve",
+          "detail": "A measure of classifier performance"
+        },
+        {
+          "term": "ROC",
+          "label": "Receiver Operating Characteristic",
+          "detail": "A curve for evaluating classifiers"
+        },
+        {
+          "term": "ETL",
+          "label": "Extract, Transform, Load",
+          "detail": "Moving and reshaping data into a store"
+        },
+        {
+          "term": "ELT",
+          "label": "Extract, Load, Transform",
+          "detail": "Like ETL, but transforming after loading"
+        },
+        {
+          "term": "OLAP",
+          "label": "Online Analytical Processing",
+          "detail": "Systems built for analytics queries"
+        },
+        {
+          "term": "OLTP",
+          "label": "Online Transaction Processing",
+          "detail": "Systems built for day-to-day transactions"
+        },
+        {
+          "term": "DAG",
+          "label": "Directed Acyclic Graph",
+          "detail": "A structure used to orchestrate data pipelines"
+        },
+        {
+          "term": "DWH",
+          "label": "Data Warehouse",
+          "detail": "A central store for analytics-ready data"
+        },
+        {
+          "term": "GPU",
+          "label": "Graphics Processing Unit",
+          "detail": "Hardware used heavily for AI and ML"
+        },
+        {
+          "term": "TPU",
+          "label": "Tensor Processing Unit",
+          "detail": "Hardware designed for machine-learning workloads"
+        },
+        {
+          "term": "MLOps",
+          "label": "Machine Learning Operations",
+          "detail": "Managing ML models in production"
+        },
+        {
+          "term": "CSV",
+          "label": "Comma-Separated Values",
+          "detail": "A common, simple data-file format"
+        },
+        {
+          "term": "ASI",
+          "label": "Artificial Superintelligence",
+          "detail": "Hypothetical AI beyond human intelligence"
+        },
+        {
+          "term": "ANN",
+          "label": "Artificial Neural Network",
+          "detail": "A model loosely inspired by the brain"
+        },
+        {
+          "term": "LSTM",
+          "label": "Long Short-Term Memory",
+          "detail": "An RNN that remembers longer sequences"
+        },
+        {
+          "term": "BERT",
+          "label": "Bidirectional Encoder Representations from Transformers",
+          "detail": "An influential early language model"
+        },
+        {
+          "term": "MSE",
+          "label": "Mean Squared Error",
+          "detail": "A common regression error metric"
+        },
+        {
+          "term": "MAE",
+          "label": "Mean Absolute Error",
+          "detail": "The average size of prediction errors"
+        },
+        {
+          "term": "F1",
+          "label": "F1 Score",
+          "detail": "Balances precision and recall in one number"
+        },
+        {
+          "term": "SGD",
+          "label": "Stochastic Gradient Descent",
+          "detail": "A workhorse algorithm for training models"
+        },
+        {
+          "term": "TF-IDF",
+          "label": "Term Frequency-Inverse Document Frequency",
+          "detail": "Scores how important a word is to a document"
+        },
+        {
+          "term": "NER",
+          "label": "Named Entity Recognition",
+          "detail": "Finding names, places and orgs in text"
+        },
+        {
+          "term": "TTS",
+          "label": "Text-to-Speech",
+          "detail": "Turning written text into spoken audio"
+        },
+        {
+          "term": "STT",
+          "label": "Speech-to-Text",
+          "detail": "Turning spoken audio into written text"
+        },
+        {
+          "term": "CDC",
+          "label": "Change Data Capture",
+          "detail": "Tracking and streaming changes from a database"
+        },
+        {
+          "term": "MCP",
+          "label": "Model Context Protocol",
+          "detail": "A standard for connecting AI models to tools and data"
+        },
+        {
+          "term": "CoT",
+          "label": "Chain of Thought",
+          "detail": "Prompting a model to reason step by step"
+        },
+        {
+          "term": "SFT",
+          "label": "Supervised Fine-Tuning",
+          "detail": "Training a model further on labelled examples"
+        },
+        {
+          "term": "LoRA",
+          "label": "Low-Rank Adaptation",
+          "detail": "An efficient way to fine-tune large models"
+        },
+        {
+          "term": "HITL",
+          "label": "Human in the Loop",
+          "detail": "Keeping a person involved in an automated process"
+        },
+        {
+          "term": "BLEU",
+          "label": "Bilingual Evaluation Understudy",
+          "detail": "A score for machine-translation quality"
+        },
+        {
+          "term": "SLM",
+          "label": "Small Language Model",
+          "detail": "A compact language model that can run on modest hardware"
+        },
+        {
+          "term": "VLM",
+          "label": "Vision Language Model",
+          "detail": "A model that understands both images and text"
+        },
+        {
+          "term": "A2A",
+          "label": "Agent2Agent Protocol",
+          "detail": "An open standard that lets AI agents work with each other"
+        },
+        {
+          "term": "PEFT",
+          "label": "Parameter-Efficient Fine-Tuning",
+          "detail": "Fine-tuning that updates only a small part of a model"
+        },
+        {
+          "term": "DPO",
+          "label": "Direct Preference Optimization",
+          "detail": "Tuning a model on preferred answers without a reward model"
+        },
+        {
+          "term": "SOTA",
+          "label": "State of the Art",
+          "detail": "The best published result so far"
+        },
+        {
+          "term": "FLOPS",
+          "label": "Floating-Point Operations per Second",
+          "detail": "A measure of raw compute power"
+        }
+      ]
+    },
+    {
+      "id": "cloud",
+      "name": "Cloud, DevOps & Infrastructure",
+      "short": "Cloud & DevOps",
+      "color": "#F97316",
+      "items": [
+        {
+          "term": "AWS",
+          "label": "Amazon Web Services",
+          "detail": "Amazon's cloud platform"
+        },
+        {
+          "term": "GCP",
+          "label": "Google Cloud Platform",
+          "detail": "Google's cloud platform"
+        },
+        {
+          "term": "Azure",
+          "label": "Microsoft Azure",
+          "detail": "Microsoft's cloud platform"
+        },
+        {
+          "term": "VM",
+          "label": "Virtual Machine",
+          "detail": "A virtual computer running on physical hardware"
+        },
+        {
+          "term": "Docker",
+          "label": "Docker",
+          "detail": "A containerisation platform"
+        },
+        {
+          "term": "K8s",
+          "label": "Kubernetes",
+          "detail": "A platform for managing containers"
+        },
+        {
+          "term": "CaaS",
+          "label": "Containers as a Service",
+          "detail": "Cloud-managed container hosting"
+        },
+        {
+          "term": "IaC",
+          "label": "Infrastructure as Code",
+          "detail": "Managing infrastructure through code"
+        },
+        {
+          "term": "GitOps",
+          "label": "Git-based Operations",
+          "detail": "Managing infrastructure through Git workflows"
+        },
+        {
+          "term": "DevOps",
+          "label": "Development + Operations",
+          "detail": "Practices linking development and operations"
+        },
+        {
+          "term": "SRE",
+          "label": "Site Reliability Engineering",
+          "detail": "An engineering approach to reliability"
+        },
+        {
+          "term": "CDN",
+          "label": "Content Delivery Network",
+          "detail": "Distributes content closer to users"
+        },
+        {
+          "term": "VPC",
+          "label": "Virtual Private Cloud",
+          "detail": "An isolated network inside a cloud"
+        },
+        {
+          "term": "LB",
+          "label": "Load Balancer",
+          "detail": "Spreads incoming traffic across servers"
+        },
+        {
+          "term": "HA",
+          "label": "High Availability",
+          "detail": "Designed to stay up with minimal downtime"
+        },
+        {
+          "term": "SLO",
+          "label": "Service Level Objective",
+          "detail": "A target for a service's reliability or speed"
+        },
+        {
+          "term": "SLI",
+          "label": "Service Level Indicator",
+          "detail": "A measured signal of service health"
+        },
+        {
+          "term": "TTL",
+          "label": "Time To Live",
+          "detail": "How long data or a cache stays valid"
+        },
+        {
+          "term": "WAF",
+          "label": "Web Application Firewall",
+          "detail": "Filters malicious web traffic"
+        },
+        {
+          "term": "SaaS",
+          "label": "Software as a Service",
+          "detail": "Software delivered over the internet"
+        },
+        {
+          "term": "PaaS",
+          "label": "Platform as a Service",
+          "detail": "A cloud platform for building and deploying apps"
+        },
+        {
+          "term": "IaaS",
+          "label": "Infrastructure as a Service",
+          "detail": "Cloud infrastructure such as servers and storage"
+        },
+        {
+          "term": "BaaS",
+          "label": "Backend as a Service",
+          "detail": "Cloud-provided backend functionality"
+        },
+        {
+          "term": "FaaS",
+          "label": "Function as a Service",
+          "detail": "Running individual functions without managing servers"
+        },
+        {
+          "term": "S3",
+          "label": "Simple Storage Service",
+          "detail": "Amazon's object storage service"
+        },
+        {
+          "term": "EC2",
+          "label": "Elastic Compute Cloud",
+          "detail": "Amazon's virtual server service"
+        },
+        {
+          "term": "RTO",
+          "label": "Recovery Time Objective",
+          "detail": "How fast you must recover after an outage"
+        },
+        {
+          "term": "RPO",
+          "label": "Recovery Point Objective",
+          "detail": "How much data loss you can tolerate"
+        },
+        {
+          "term": "DR",
+          "label": "Disaster Recovery",
+          "detail": "Plans for restoring service after a failure"
+        },
+        {
+          "term": "APM",
+          "label": "Application Performance Monitoring",
+          "detail": "Tracking how an app behaves in production"
+        },
+        {
+          "term": "NAT",
+          "label": "Network Address Translation",
+          "detail": "Maps private addresses to public ones"
+        },
+        {
+          "term": "CIDR",
+          "label": "Classless Inter-Domain Routing",
+          "detail": "A compact way to describe IP address ranges"
+        },
+        {
+          "term": "MTTR",
+          "label": "Mean Time to Recovery",
+          "detail": "How long it takes, on average, to fix an outage"
+        },
+        {
+          "term": "MTBF",
+          "label": "Mean Time Between Failures",
+          "detail": "How long, on average, a system runs between failures"
+        },
+        {
+          "term": "OTel",
+          "label": "OpenTelemetry",
+          "detail": "An open standard for collecting traces, metrics and logs"
+        }
+      ]
+    },
+    {
+      "id": "biz",
+      "name": "Business, Product & Startups",
+      "short": "Business & Product",
+      "color": "#EC4899",
+      "items": [
+        {
+          "term": "B2B",
+          "label": "Business-to-Business",
+          "detail": "A business sells to another business"
+        },
+        {
+          "term": "B2C",
+          "label": "Business-to-Consumer",
+          "detail": "A business sells to consumers"
+        },
+        {
+          "term": "C2C",
+          "label": "Consumer-to-Consumer",
+          "detail": "Consumers sell to consumers"
+        },
+        {
+          "term": "B2G",
+          "label": "Business-to-Government",
+          "detail": "A business sells to government"
+        },
+        {
+          "term": "D2C",
+          "label": "Direct-to-Consumer",
+          "detail": "A brand sells directly to customers"
+        },
+        {
+          "term": "B2B2C",
+          "label": "Business-to-Business-to-Consumer",
+          "detail": "Selling through another business to reach consumers"
+        },
+        {
+          "term": "GTM",
+          "label": "Go-To-Market",
+          "detail": "The plan for launching and selling a product"
+        },
+        {
+          "term": "ICP",
+          "label": "Ideal Customer Profile",
+          "detail": "The type of customer you are built to serve"
+        },
+        {
+          "term": "MVP",
+          "label": "Minimum Viable Product",
+          "detail": "The simplest version used to test an idea"
+        },
+        {
+          "term": "POC",
+          "label": "Proof of Concept",
+          "detail": "A demo showing that an idea can work"
+        },
+        {
+          "term": "PMF",
+          "label": "Product-Market Fit",
+          "detail": "The product fits a real market need"
+        },
+        {
+          "term": "USP",
+          "label": "Unique Selling Proposition",
+          "detail": "What makes a product different"
+        },
+        {
+          "term": "UVP",
+          "label": "Unique Value Proposition",
+          "detail": "The value a product provides customers"
+        },
+        {
+          "term": "ROI",
+          "label": "Return on Investment",
+          "detail": "Financial return compared with what was invested"
+        },
+        {
+          "term": "CAC",
+          "label": "Customer Acquisition Cost",
+          "detail": "What it costs to win a customer"
+        },
+        {
+          "term": "LTV",
+          "label": "Lifetime Value",
+          "detail": "Expected value of a customer over the relationship"
+        },
+        {
+          "term": "ACV",
+          "label": "Annual Contract Value",
+          "detail": "The yearly value of a customer contract"
+        },
+        {
+          "term": "MRR",
+          "label": "Monthly Recurring Revenue",
+          "detail": "Recurring revenue per month"
+        },
+        {
+          "term": "ARR",
+          "label": "Annual Recurring Revenue",
+          "detail": "Recurring revenue per year"
+        },
+        {
+          "term": "ARPU",
+          "label": "Average Revenue Per User",
+          "detail": "Average revenue generated per user"
+        },
+        {
+          "term": "TAM",
+          "label": "Total Addressable Market",
+          "detail": "The entire potential market"
+        },
+        {
+          "term": "SAM",
+          "label": "Serviceable Available Market",
+          "detail": "The share of the market you can realistically target"
+        },
+        {
+          "term": "SOM",
+          "label": "Serviceable Obtainable Market",
+          "detail": "The share you could realistically capture"
+        },
+        {
+          "term": "NPS",
+          "label": "Net Promoter Score",
+          "detail": "A measure of customer loyalty"
+        },
+        {
+          "term": "SMB",
+          "label": "Small and Medium Business",
+          "detail": "A smaller-company market segment"
+        },
+        {
+          "term": "SME",
+          "label": "Small and Medium Enterprise",
+          "detail": "The UK/EU term for smaller companies"
+        },
+        {
+          "term": "VC",
+          "label": "Venture Capital",
+          "detail": "Investment into early-stage startups"
+        },
+        {
+          "term": "IPO",
+          "label": "Initial Public Offering",
+          "detail": "When a company first sells shares publicly"
+        },
+        {
+          "term": "SEO",
+          "label": "Search Engine Optimization",
+          "detail": "Improving visibility in search results"
+        },
+        {
+          "term": "SEM",
+          "label": "Search Engine Marketing",
+          "detail": "Paid advertising on search engines"
+        },
+        {
+          "term": "CTR",
+          "label": "Click-Through Rate",
+          "detail": "The share of people who click something"
+        },
+        {
+          "term": "KYC",
+          "label": "Know Your Customer",
+          "detail": "Verifying customer identity for compliance"
+        },
+        {
+          "term": "GDPR",
+          "label": "General Data Protection Regulation",
+          "detail": "UK/EU data-privacy law"
+        },
+        {
+          "term": "NDA",
+          "label": "Non-Disclosure Agreement",
+          "detail": "A contract to keep information confidential"
+        },
+        {
+          "term": "PE",
+          "label": "Private Equity",
+          "detail": "Investment into established private companies"
+        },
+        {
+          "term": "M&A",
+          "label": "Mergers and Acquisitions",
+          "detail": "Companies combining or being bought"
+        },
+        {
+          "term": "SAFE",
+          "label": "Simple Agreement for Future Equity",
+          "detail": "A common early-stage startup funding instrument"
+        },
+        {
+          "term": "PLG",
+          "label": "Product-Led Growth",
+          "detail": "Growth driven by the product itself"
+        },
+        {
+          "term": "GMV",
+          "label": "Gross Merchandise Value",
+          "detail": "Total value of goods sold through a platform"
+        },
+        {
+          "term": "CTA",
+          "label": "Call to Action",
+          "detail": "The prompt that asks a user to act"
+        },
+        {
+          "term": "CPC",
+          "label": "Cost Per Click",
+          "detail": "What you pay for each ad click"
+        },
+        {
+          "term": "CPM",
+          "label": "Cost Per Mille",
+          "detail": "What you pay per thousand ad impressions"
+        },
+        {
+          "term": "OTE",
+          "label": "On-Target Earnings",
+          "detail": "A salesperson's expected pay at target"
+        },
+        {
+          "term": "QBR",
+          "label": "Quarterly Business Review",
+          "detail": "A periodic review with a client or team"
+        },
+        {
+          "term": "CEO",
+          "label": "Chief Executive Officer",
+          "detail": "The most senior leader of a company"
+        },
+        {
+          "term": "CTO",
+          "label": "Chief Technology Officer",
+          "detail": "The senior leader for technology"
+        },
+        {
+          "term": "CFO",
+          "label": "Chief Financial Officer",
+          "detail": "The senior leader for finance"
+        },
+        {
+          "term": "COO",
+          "label": "Chief Operating Officer",
+          "detail": "The senior leader for operations"
+        },
+        {
+          "term": "CMO",
+          "label": "Chief Marketing Officer",
+          "detail": "The senior leader for marketing"
+        },
+        {
+          "term": "CPO",
+          "label": "Chief Product Officer",
+          "detail": "The senior leader for product"
+        },
+        {
+          "term": "CISO",
+          "label": "Chief Information Security Officer",
+          "detail": "The senior leader for security"
+        },
+        {
+          "term": "NRR",
+          "label": "Net Revenue Retention",
+          "detail": "Revenue kept from existing customers, including upgrades"
+        }
+      ]
+    },
+    {
+      "id": "analytics",
+      "name": "Business & Analytics",
+      "short": "Analytics",
+      "color": "#EAB308",
+      "items": [
+        {
+          "term": "KPI",
+          "label": "Key Performance Indicator",
+          "detail": "A metric used to measure performance"
+        },
+        {
+          "term": "OKR",
+          "label": "Objectives and Key Results",
+          "detail": "A framework for setting and tracking goals"
+        },
+        {
+          "term": "BI",
+          "label": "Business Intelligence",
+          "detail": "Using data to understand business performance"
+        },
+        {
+          "term": "BA",
+          "label": "Business Analytics / Business Analyst",
+          "detail": "Depends on context"
+        },
+        {
+          "term": "DA",
+          "label": "Data Analytics",
+          "detail": "Analysing data for insights"
+        },
+        {
+          "term": "DS",
+          "label": "Data Science",
+          "detail": "Statistics, programming and ML to extract insight"
+        },
+        {
+          "term": "CRM",
+          "label": "Customer Relationship Management",
+          "detail": "Managing customer relationships and data"
+        },
+        {
+          "term": "ERP",
+          "label": "Enterprise Resource Planning",
+          "detail": "Software to run core business operations"
+        },
+        {
+          "term": "SLA",
+          "label": "Service Level Agreement",
+          "detail": "Agreed service and performance standards"
+        },
+        {
+          "term": "RFP",
+          "label": "Request for Proposal",
+          "detail": "Asking suppliers to propose solutions"
+        },
+        {
+          "term": "RFQ",
+          "label": "Request for Quotation",
+          "detail": "A request for pricing"
+        },
+        {
+          "term": "P&L",
+          "label": "Profit and Loss",
+          "detail": "Revenue, costs and profit"
+        },
+        {
+          "term": "DAU",
+          "label": "Daily Active Users",
+          "detail": "Unique users in a day"
+        },
+        {
+          "term": "MAU",
+          "label": "Monthly Active Users",
+          "detail": "Unique users in a month"
+        },
+        {
+          "term": "CVR",
+          "label": "Conversion Rate",
+          "detail": "The share of users who complete a goal"
+        },
+        {
+          "term": "YoY",
+          "label": "Year over Year",
+          "detail": "Comparing with the same period last year"
+        },
+        {
+          "term": "MoM",
+          "label": "Month over Month",
+          "detail": "Comparing with the previous month"
+        },
+        {
+          "term": "QoQ",
+          "label": "Quarter over Quarter",
+          "detail": "Comparing with the previous quarter"
+        },
+        {
+          "term": "CAGR",
+          "label": "Compound Annual Growth Rate",
+          "detail": "Average annual growth over a period"
+        },
+        {
+          "term": "WAU",
+          "label": "Weekly Active Users",
+          "detail": "Unique users in a week"
+        },
+        {
+          "term": "EBITDA",
+          "label": "Earnings Before Interest, Taxes, Depreciation and Amortization",
+          "detail": "A measure of core profitability"
+        },
+        {
+          "term": "COGS",
+          "label": "Cost of Goods Sold",
+          "detail": "The direct costs of producing what you sell"
+        },
+        {
+          "term": "ROAS",
+          "label": "Return on Ad Spend",
+          "detail": "Revenue earned per unit of ad spend"
+        },
+        {
+          "term": "AOV",
+          "label": "Average Order Value",
+          "detail": "The average amount spent per order"
+        },
+        {
+          "term": "YTD",
+          "label": "Year-to-Date",
+          "detail": "From the start of the year until now"
+        }
+      ]
+    },
+    {
+      "id": "sec",
+      "name": "Security",
+      "short": "Security",
+      "color": "#EF4444",
+      "items": [
+        {
+          "term": "MFA",
+          "label": "Multi-Factor Authentication",
+          "detail": "Using several methods to verify identity"
+        },
+        {
+          "term": "2FA",
+          "label": "Two-Factor Authentication",
+          "detail": "Two factors to verify identity"
+        },
+        {
+          "term": "SSO",
+          "label": "Single Sign-On",
+          "detail": "One login for multiple services"
+        },
+        {
+          "term": "IAM",
+          "label": "Identity and Access Management",
+          "detail": "Managing users and their permissions"
+        },
+        {
+          "term": "RBAC",
+          "label": "Role-Based Access Control",
+          "detail": "Permissions based on a user's role"
+        },
+        {
+          "term": "JWT",
+          "label": "JSON Web Token",
+          "detail": "A token commonly used for authentication"
+        },
+        {
+          "term": "OAuth",
+          "label": "Open Authorization",
+          "detail": "A framework for delegated access"
+        },
+        {
+          "term": "HTTPS",
+          "label": "HTTP Secure",
+          "detail": "Encrypted HTTP communication"
+        },
+        {
+          "term": "DDoS",
+          "label": "Distributed Denial-of-Service",
+          "detail": "An attack that overwhelms a service"
+        },
+        {
+          "term": "PII",
+          "label": "Personally Identifiable Information",
+          "detail": "Data that can identify a person"
+        },
+        {
+          "term": "XSS",
+          "label": "Cross-Site Scripting",
+          "detail": "Injecting malicious scripts into web pages"
+        },
+        {
+          "term": "CSRF",
+          "label": "Cross-Site Request Forgery",
+          "detail": "Tricking a browser into unwanted actions"
+        },
+        {
+          "term": "CVE",
+          "label": "Common Vulnerabilities and Exposures",
+          "detail": "A public catalogue of known security flaws"
+        },
+        {
+          "term": "E2EE",
+          "label": "End-to-End Encryption",
+          "detail": "Only the sender and receiver can read the message"
+        },
+        {
+          "term": "SIEM",
+          "label": "Security Information and Event Management",
+          "detail": "Central monitoring of security events"
+        },
+        {
+          "term": "PKI",
+          "label": "Public Key Infrastructure",
+          "detail": "A system for managing encryption keys and certificates"
+        },
+        {
+          "term": "VPN",
+          "label": "Virtual Private Network",
+          "detail": "A secure, private connection over the internet"
+        },
+        {
+          "term": "SQLi",
+          "label": "SQL Injection",
+          "detail": "Attacking a database through unsafe inputs"
+        },
+        {
+          "term": "CVSS",
+          "label": "Common Vulnerability Scoring System",
+          "detail": "A standard score for how severe a flaw is"
+        },
+        {
+          "term": "OWASP",
+          "label": "Open Worldwide Application Security Project",
+          "detail": "A well-known web security community and top-10 list"
+        },
+        {
+          "term": "MITM",
+          "label": "Man-in-the-Middle",
+          "detail": "Intercepting traffic between two parties"
+        },
+        {
+          "term": "OTP",
+          "label": "One-Time Password",
+          "detail": "A single-use code, often for login"
+        },
+        {
+          "term": "IDS",
+          "label": "Intrusion Detection System",
+          "detail": "Watches for suspicious activity"
+        },
+        {
+          "term": "IPS",
+          "label": "Intrusion Prevention System",
+          "detail": "Blocks suspicious activity in real time"
+        },
+        {
+          "term": "ZTA",
+          "label": "Zero Trust Architecture",
+          "detail": "Never trust by default, always verify"
+        },
+        {
+          "term": "RCE",
+          "label": "Remote Code Execution",
+          "detail": "Running attacker code on a target machine"
+        },
+        {
+          "term": "SOC",
+          "label": "Security Operations Center",
+          "detail": "The team that monitors and defends systems"
+        },
+        {
+          "term": "TOTP",
+          "label": "Time-based One-Time Password",
+          "detail": "A rotating login code from an authenticator app"
+        },
+        {
+          "term": "mTLS",
+          "label": "Mutual TLS",
+          "detail": "Both sides verify each other's certificates"
+        },
+        {
+          "term": "SBOM",
+          "label": "Software Bill of Materials",
+          "detail": "A list of every component and dependency in a piece of software"
+        },
+        {
+          "term": "SAST",
+          "label": "Static Application Security Testing",
+          "detail": "Scanning source code for security flaws"
+        },
+        {
+          "term": "DAST",
+          "label": "Dynamic Application Security Testing",
+          "detail": "Testing a running app for security flaws"
+        },
+        {
+          "term": "FIDO",
+          "label": "Fast Identity Online",
+          "detail": "The standards behind passkeys and hardware security keys"
+        }
+      ]
+    },
+    {
+      "id": "pm",
+      "name": "Development & Project Management",
+      "short": "Project Mgmt",
+      "color": "#8B5CF6",
+      "items": [
+        {
+          "term": "Agile",
+          "label": "Agile methodology",
+          "detail": "An iterative approach to building software"
+        },
+        {
+          "term": "Scrum",
+          "label": "Scrum framework",
+          "detail": "An Agile framework built around sprints"
+        },
+        {
+          "term": "PO",
+          "label": "Product Owner",
+          "detail": "Represents product and business priorities"
+        },
+        {
+          "term": "PM",
+          "label": "Project Manager / Product Manager",
+          "detail": "Depends on context"
+        },
+        {
+          "term": "QA",
+          "label": "Quality Assurance",
+          "detail": "Testing and ensuring software quality"
+        },
+        {
+          "term": "UAT",
+          "label": "User Acceptance Testing",
+          "detail": "Users test whether the product meets requirements"
+        },
+        {
+          "term": "DoD",
+          "label": "Definition of Done",
+          "detail": "The agreed criteria for finished work"
+        },
+        {
+          "term": "PR",
+          "label": "Pull Request",
+          "detail": "A proposed code change put up for review"
+        },
+        {
+          "term": "MR",
+          "label": "Merge Request",
+          "detail": "Same idea as a pull request"
+        },
+        {
+          "term": "RFC",
+          "label": "Request for Comments",
+          "detail": "A proposal document circulated for feedback"
+        },
+        {
+          "term": "RACI",
+          "label": "Responsible, Accountable, Consulted, Informed",
+          "detail": "A way to map who does what on a project"
+        },
+        {
+          "term": "WIP",
+          "label": "Work in Progress",
+          "detail": "Work that is currently being done"
+        },
+        {
+          "term": "P0/P1/P2",
+          "label": "Priority levels",
+          "detail": "Labels used to signal urgency"
+        },
+        {
+          "term": "SOW",
+          "label": "Statement of Work",
+          "detail": "Defines the project's work and deliverables"
+        },
+        {
+          "term": "ETA",
+          "label": "Estimated Time of Arrival",
+          "detail": "The expected delivery or completion time"
+        },
+        {
+          "term": "LGTM",
+          "label": "Looks Good To Me",
+          "detail": "A quick sign-off on a code review"
+        },
+        {
+          "term": "TBD",
+          "label": "To Be Determined",
+          "detail": "Not decided yet"
+        },
+        {
+          "term": "MoSCoW",
+          "label": "Must, Should, Could, Won't have",
+          "detail": "A way to prioritise requirements"
+        },
+        {
+          "term": "WBS",
+          "label": "Work Breakdown Structure",
+          "detail": "Splitting a project into smaller pieces"
+        },
+        {
+          "term": "CR",
+          "label": "Change Request",
+          "detail": "A formal request to change scope or requirements"
+        },
+        {
+          "term": "SME",
+          "label": "Subject Matter Expert",
+          "detail": "The go-to person for a specific area"
+        },
+        {
+          "term": "EOD",
+          "label": "End of Day",
+          "detail": "By the close of the working day"
+        },
+        {
+          "term": "OOO",
+          "label": "Out of Office",
+          "detail": "Away and not working"
+        }
+      ]
+    }
+  ]
+}
