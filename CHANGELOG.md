@@ -43,6 +43,8 @@ The first release: seven separate repositories rebuilt from the ground up as one
 - Cheat sheet PDFs are light, so they print without using a page of ink.
 - Fonts are hosted in the repository instead of Google Fonts: faster, no third-party requests, and identical PDFs wherever they are built.
 - Weekday lists in cron summaries read naturally: "on Mondays, Wednesdays and Fridays".
+- Visual polish: card colour strips follow the rounded corners, nav pills and filter chips get a border in their own colour on hover, bigger colour dots, a smaller theme toggle, and a bolder home title with an italic serif "dev,".
+- Every page preloads its scripts and data, so they download in parallel.
 
 ### Removed
 - The seven separate repositories: tech-acronyms, http-status-codes, http-headers, python-exceptions, cron-decoder, regex-decoder and Dev-Data-Science-Cheat-Sheets.
