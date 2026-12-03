@@ -472,8 +472,6 @@ mark { background: var(--accent-soft); color: var(--accent); border-radius: 3px;
 .knok svg { height: 100%; width: auto; margin-right: -3px; }
 .knok .knockout { fill: var(--knockout); }
 .knok-unit { font-family: var(--font-mono); font-size: .76rem; color: var(--ink-faint); margin-left: 14px; padding-bottom: 8px; }
-.credit { margin: 26px 0 0; font-size: .86rem; color: var(--ink-faint); }
-.credit a { color: var(--ink-soft); }
 
 /* ---------- Footer: two-tone diagonal ---------- */
 .site-footer { display: grid; margin-top: 40px; background: linear-gradient(to bottom right, var(--ft-a) 50%, var(--ft-b) 50%); }
@@ -489,11 +487,9 @@ mark { background: var(--accent-soft); color: var(--accent); border-radius: 3px;
 .ft-rule { height: 1px; opacity: .55; background-image: repeating-linear-gradient(to right, var(--t) 0, var(--t) 6px, transparent 6px, transparent 12px); }
 .ft-legal { display: flex; justify-content: space-between; gap: 6px 20px; flex-wrap: wrap; }
 .ft-legal p { margin: 0; font-family: var(--font-mono); font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; }
-.ft-legal .br { font-weight: 700; }
-.ft-legal .txt { margin: 0 .55em; }
+.ft-legal a { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 @media (max-width: 480px) {
   .ft-legal p { letter-spacing: .06em; font-size: .66rem; }
-  .ft-legal .txt { margin: 0 .4em; }
 }
 
 /* ---------- Floating bits ---------- */
