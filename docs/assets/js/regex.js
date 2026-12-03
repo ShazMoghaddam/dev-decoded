@@ -53,6 +53,20 @@ export function tokenize(src){
         let m = /^\\x[0-9a-fA-F]{2}/.exec(src.slice(i));
         if(m){ push(m[0], "charclass", "Hex escape", "the character with hex code "+m[0].slice(2)); i+=m[0].length; continue; }
       }
+      if(nx === "p" || nx === "P"){
+        // Unicode property escapes, e.g. \p{L} or \p{Script=Greek}. Need the u or v flag.
+        let m = /^\\[pP]\{([^}]+)\}/.exec(src.slice(i));
+        if(m){
+          const neg = nx === "P";
+          push(m[0], "charclass", neg ? "Not a Unicode property" : "Unicode property",
+               (neg ? "any character that is not " + article(describeProperty(m[1])) : "any " + describeProperty(m[1])) + " (needs the u or v flag)");
+          i+=m[0].length; continue;
+        }
+      }
+      if(nx === "c"){
+        let m = /^\\c[A-Za-z]/.exec(src.slice(i));
+        if(m){ push(m[0], "charclass", "Control character", "the control character Ctrl+"+m[0][2].toUpperCase()); i+=m[0].length; continue; }
+      }
       if(nx === "k"){
         let m = /^\\k<([^>]+)>/.exec(src.slice(i));
         if(m){ push(m[0], "special", "Named backreference", 'matches the same text as group "'+m[1]+'"'); i+=m[0].length; continue; }
@@ -67,9 +81,11 @@ export function tokenize(src){
 
     // character set [...]
     if(ch === "["){
+      // In JavaScript, [] matches nothing and [^] matches any character, newlines included
+      if(src.startsWith("[]", i)){ push("[]", "set", "Empty set", "nothing at all, so the pattern can never match here"); i+=2; continue; }
+      if(src.startsWith("[^]", i)){ push("[^]", "set", "Any character", "any character at all, including line breaks"); i+=3; continue; }
       let j = i+1, neg = false;
       if(src[j] === "^"){ neg = true; j++; }
-      if(src[j] === "]"){ j++; } // leading ] is literal
       while(j < src.length && src[j] !== "]"){
         if(src[j] === "\\") j++;
         j++;
@@ -91,7 +107,14 @@ export function tokenize(src){
       else if(src.startsWith("(?<!", i)){ raw="(?<!"; title="Negative lookbehind"; desc="start of a negative lookbehind (must not be preceded by\u2026)"; }
       else {
         const m = /^\(\?<([^>]+)>/.exec(src.slice(i));
+        const mod = /^\(\?([ims]*)(?:-([ims]+))?:/.exec(src.slice(i));
         if(m){ raw=m[0]; title="Named group"; desc='start of a capturing group named "'+m[1]+'"'; }
+        else if(mod && (mod[1] || mod[2])){
+          raw=mod[0]; title="Modifier group";
+          const on = mod[1] ? "turns on " + mod[1].split("").map(f=>MODIFIERS[f]).join(" and ") : "";
+          const off = mod[2] ? "turns off " + mod[2].split("").map(f=>MODIFIERS[f]).join(" and ") : "";
+          desc = "start of a group that " + [on, off].filter(Boolean).join(" and ") + " inside it";
+        }
       }
       push(raw, "group", title, desc, depth);
       depth++; i += raw.length; continue;
@@ -145,6 +168,21 @@ export function tokenize(src){
     i = j;
   }
   return out;
+}
+
+const MODIFIERS = {i:"ignore case", m:"multiline", s:"dot matches newlines"};
+
+const PROPERTIES = {
+  L:"letter", Letter:"letter", Lu:"uppercase letter", Ll:"lowercase letter", Lt:"titlecase letter",
+  N:"number", Nd:"decimal digit", P:"punctuation mark", S:"symbol", Sc:"currency symbol",
+  Z:"separator", Zs:"space separator", M:"combining mark", Emoji:"emoji", Emoji_Presentation:"emoji",
+  Alphabetic:"alphabetic character", White_Space:"whitespace character", ASCII:"ASCII character",
+};
+const article = noun => (/^[aeiou]/i.test(noun) && !/^u[^n]/i.test(noun) ? "an " : "a ") + noun;
+function describeProperty(name){
+  const [key, value] = name.split("=");
+  if(value !== undefined) return (key === "Script" || key === "sc" || key === "Script_Extensions" || key === "scx") ? value.replace(/_/g," ")+" script character" : name+" character";
+  return PROPERTIES[key] || ('"'+name+'" character');
 }
 
 export function describeSet(inner){

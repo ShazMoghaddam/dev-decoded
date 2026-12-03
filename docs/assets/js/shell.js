@@ -98,8 +98,8 @@ function renderFooter() {
         </div>
         <div class="ft-rule" aria-hidden="true"></div>
         <div class="ft-legal">
-          <p><span class="br" aria-hidden="true">&lt;&lt;&lt;</span><span class="txt">© ${year} Shaz Moghaddam · London</span><span class="br" aria-hidden="true">&gt;&gt;&gt;</span></p>
-          <p>MIT licence</p>
+          <p>© ${year} Shaz Moghaddam · London</p>
+          <p>MIT licence · Digits by <a href="https://github.com/ShazMoghaddam/knok-matrix"${hidden ? ' tabindex="-1"' : ''}>KNOK Matrix</a></p>
         </div>
       </div>
     </div>`;

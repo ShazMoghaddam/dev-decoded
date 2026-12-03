@@ -37,13 +37,17 @@ export function specs(hasSeconds){
 export function nameToNum(s, spec){
   s = s.trim().toLowerCase();
   if(s === "") return null;
-  if(spec.names && spec.names[s.slice(0,3)] !== undefined) return spec.names[s.slice(0,3)];
+  // Names are exactly three letters (MON, JAN), as in crontab, so "monkey" is not Monday
+  if(spec.names && spec.names[s] !== undefined) return spec.names[s];
   if(/^\d+$/.test(s)) return Number(s);
   return null;
 }
 
 export function parseField(tok, spec){
-  const star = (tok === "*" || tok === "?");
+  // "any" means the whole field is * or ?. "star" follows Vixie cron and cronie: a field that
+  // starts with * (such as */2) counts as unrestricted when the two day fields are combined.
+  const any = (tok === "*" || tok === "?");
+  const star = /^[*?]/.test(tok);
   const set = new Set();
   const parts = tok.split(",");
   for(const raw of parts){
@@ -69,14 +73,19 @@ export function parseField(tok, spec){
       if(lo === null) return {error:`unknown value "${part}" in "${spec.label}"`};
       hi = hasStep ? spec.max : lo;
     }
-    if(spec.allowSeven){ if(lo === 7) lo = 0; if(hi === 7) hi = 0; }
-    if(lo < spec.min || hi > spec.max || lo > hi){
-      return {error:`"${part}" is out of range for "${spec.label}" (${spec.min}\u2013${spec.max})`};
+    let max = spec.max;
+    if(spec.allowSeven){
+      // 7 is Sunday too, so 5-7 is Friday to Sunday. A range that ends on SUN (0) means 7.
+      max = 7;
+      if(hi === 0 && lo > 0) hi = 7;
+    }
+    if(lo < spec.min || hi > max || lo > hi){
+      return {error:`"${part}" is out of range for "${spec.label}" (${spec.min}\u2013${max})`};
     }
     for(let v = lo; v <= hi; v += step) set.add(v);
   }
   if(spec.allowSeven && set.has(7)){ set.delete(7); set.add(0); }
-  return {set, star, error:null};
+  return {set, star, any, error:null};
 }
 
 export function parseCron(input){
@@ -95,7 +104,9 @@ export function parseCron(input){
     return {ok:false, error:`Expected 5 fields (or 6 with seconds), got ${toks.length}.`};
   }
   for(const t of toks){
-    const m = t.match(/[LW#]/i);
+    // Look for Quartz's L, W and # only outside month and day names, so JUL and WED still work
+    const withoutNames = t.replace(/[a-z]{3}/gi, w => (MONTHS[w.toLowerCase()] ?? DOWS[w.toLowerCase()]) !== undefined ? "" : w);
+    const m = withoutNames.match(/[LW#]/i);
     if(m) return {ok:false, error:`This decoder doesn't support the "${m[0].toUpperCase()}" operator (Quartz-only). Try a range, list or step instead.`};
   }
   const hasSeconds = toks.length === 6;
@@ -104,7 +115,7 @@ export function parseCron(input){
   for(let i=0;i<sp.length;i++){
     const r = parseField(toks[i], sp[i]);
     if(r.error) return {ok:false, error:capitalise(r.error)};
-    fields.push({spec:sp[i], tok:toks[i], set:r.set, star:r.star});
+    fields.push({spec:sp[i], tok:toks[i], set:r.set, star:r.star, any:r.any});
   }
   return {ok:true, reboot:false, hasSeconds, fields, raw:toks.join(" "), shortcutOf};
 }
@@ -122,13 +133,16 @@ export function nextRuns(parsed, count, from){
   const mon  = byKey(parsed,"month").set;
   const dow  = byKey(parsed,"dow");
 
+  if(!canEverMatch(dom, dow, mon)) return runs;
+
   const d = new Date(from.getTime());
   d.setMilliseconds(0);
+  // 30 years covers every real schedule, including 29 February on a given weekday
+  const horizon = new Date(from.getTime());
+  horizon.setFullYear(horizon.getFullYear() + 30);
   if(has) d.setSeconds(d.getSeconds()+1); else { d.setSeconds(0); d.setMinutes(d.getMinutes()+1); }
 
-  let guard = 0;
-  const GUARD_MAX = 800000;
-  while(runs.length < count && guard++ < GUARD_MAX){
+  while(runs.length < count && d < horizon){
     if(!mon.has(d.getMonth()+1)){ d.setMonth(d.getMonth()+1, 1); d.setHours(0,0,0,0); continue; }
     if(!dayMatches(dom, dow, d)){ d.setDate(d.getDate()+1); d.setHours(0,0,0,0); continue; }
     if(!hour.has(d.getHours())){ d.setHours(d.getHours()+1, 0, 0, 0); continue; }
@@ -140,15 +154,25 @@ export function nextRuns(parsed, count, from){
   return runs;
 }
 
+/**
+ * Cron's day rule: when both day fields are restricted, a day matches if EITHER one does.
+ * When either field starts with * (including steps like *\/2), BOTH must match.
+ */
 export function dayMatches(dom, dow, d){
-  const domRestricted = !dom.star;
-  const dowRestricted = !dow.star;
   const domOk = dom.set.has(d.getDate());
   const dowOk = dow.set.has(d.getDay());
-  if(domRestricted && dowRestricted) return domOk || dowOk;
-  if(domRestricted) return domOk;
-  if(dowRestricted) return dowOk;
-  return true;
+  if(dom.star || dow.star) return domOk && dowOk;
+  return domOk || dowOk;
+}
+
+const DAYS_IN_MONTH = [0, 31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+
+/** False for schedules that can never run, such as 30 February, so we don't search forever. */
+export function canEverMatch(dom, dow, months){
+  const longest = Math.max(...[...months].map(m => DAYS_IN_MONTH[m]));
+  const domPossible = [...dom.set].some(day => day <= longest);
+  if(dom.star || dow.star) return domPossible && dow.set.size > 0;
+  return domPossible || dow.set.size > 0;
 }
 
 export function pad(n){ return String(n).padStart(2,"0"); }
@@ -183,9 +207,9 @@ export function ordinal(n){
 }
 
 export function describeField(field){
-  const {spec, set, star} = field;
+  const {spec, set, any} = field;
   const key = spec.key;
-  if(star){
+  if(any){
     return {second:"every second", minute:"every minute", hour:"every hour",
             dom:"every day of the month", month:"every month", dow:"every day of the week"}[key];
   }
@@ -203,8 +227,8 @@ export function describeField(field){
 }
 
 export function valuesLine(field){
-  const {set, spec, star} = field;
-  if(star) return `${spec.min}\u2013${spec.max} (all)`;
+  const {set, spec, any} = field;
+  if(any) return `${spec.min}\u2013${spec.max} (all)`;
   const vals = [...set].sort((x,y)=>x-y);
   if(vals.length > 12) return compress(vals);
   return vals.join(", ");
@@ -227,19 +251,21 @@ export function summarise(parsed){
   if(isSingle(min) && isSingle(hour) && (!has || isSingle(sec))){
     const hh = pad(only(hour)), mm = pad(only(min));
     time = has ? `at ${hh}:${mm}:${pad(only(sec))}` : `at ${hh}:${mm}`;
-  } else if(min.star && hour.star && (!has || sec.star)){
+  } else if(min.any && hour.any && (!has || sec.any)){
     time = has ? "every second" : "every minute";
   } else {
-    const secPart = has ? (sec.star ? null : describeField(sec)) : null;
+    const secPart = has ? (sec.any ? null : describeField(sec)) : null;
     const minPart = describeField(min);
-    const hourPart = hour.star ? "of every hour" : describeField(hour);
+    const hourPart = hour.any ? "of every hour" : describeField(hour);
     time = [secPart, minPart, hourPart].filter(Boolean).join(", ");
   }
 
   const clauses = [];
-  const domR = !dom.star, dowR = !dow.star;
-  if(domR && dowR){
+  const domR = !dom.any, dowR = !dow.any;
+  if(domR && dowR && !dom.star && !dow.star){
     clauses.push(`on ${dayClause(dom)} and ${dowClause(dow)} (whichever matches)`);
+  } else if(domR && dowR){
+    clauses.push(`on ${dayClause(dom)}, but only ${dowClause(dow, true)}`);
   } else if(domR){
     clauses.push(`on ${dayClause(dom)}`);
   } else if(dowR){
@@ -247,7 +273,7 @@ export function summarise(parsed){
   } else {
     clauses.push("every day");
   }
-  if(!mon.star){
+  if(!mon.any){
     clauses.push("in " + [...mon.set].sort((a,b)=>a-b).map(m=>MONTH_NAMES[m]).join(", "));
   }
   return {main: capitalise(`${time}, ${clauses.join(", ")}.`)};
@@ -262,11 +288,12 @@ export function dayClause(dom){
 }
 export function dowClause(dow, lead){
   const vals = [...dow.set].sort((a,b)=>a-b);
-  const key = vals.join(",");
-  const nice = {"1,2,3,4,5":"on weekdays", "0,6":"on weekends", "0":"on Sundays", "6":"on Saturdays"}[key];
+  const nice = {"1,2,3,4,5":"on weekdays", "0,6":"on weekends"}[vals.join(",")];
   if(nice) return lead ? nice : nice.replace(/^on /,"");
-  const named = vals.map(w=>DAY_NAMES[w]).join(", ");
-  return (lead ? "on " : "") + named;
+  // "on Mondays", "on Mondays and Fridays", "on Mondays, Wednesdays and Fridays"
+  const names = vals.map(w => DAY_NAMES[w] + "s");
+  const list = names.length > 1 ? names.slice(0, -1).join(", ") + " and " + names[names.length - 1] : names[0];
+  return (lead ? "on " : "") + list;
 }
 
 export function relative(date, now){

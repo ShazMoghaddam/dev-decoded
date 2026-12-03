@@ -23,6 +23,10 @@ const CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L
 const CROSS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 const FLAG_NAMES = { d: 'indices', g: 'global', i: 'ignore case', m: 'multiline', s: 'dot matches newlines', u: 'unicode', v: 'unicode sets', y: 'sticky' };
 
+// Flags this browser understands. Anything else is ignored and reported, never fatal.
+const SUPPORTED_FLAGS = 'dgimsuvy'.split('').filter(f => { try { new RegExp('', f); return true; } catch { return false; } });
+const TIME_LIMIT_MS = 750;
+
 let current = null;
 
 function setSummary(ok, html) {
@@ -33,13 +37,13 @@ function setSummary(ok, html) {
 
 function buildRegex() {
   const pattern = patternEl.value;
-  const flags = flagsEl.value.trim();
-  const bad = flags.split('').filter(f => !'gimsuyd'.includes(f));
-  const uniq = [...new Set(flags.split(''))].join('');
+  const typed = [...new Set(flagsEl.value.replace(/\s+/g, '').split(''))];
+  const flags = typed.filter(f => SUPPORTED_FLAGS.includes(f)).join('');
+  const badFlags = typed.filter(f => !SUPPORTED_FLAGS.includes(f));
   try {
-    return { ok: true, re: new RegExp(pattern, uniq), pattern, flags: uniq, badFlags: bad };
+    return { ok: true, re: new RegExp(pattern, flags), pattern, flags, badFlags };
   } catch (e) {
-    return { ok: false, error: e.message, pattern, flags: uniq, badFlags: bad };
+    return { ok: false, error: e.message, pattern, flags, badFlags };
   }
 }
 
@@ -63,7 +67,7 @@ function render() {
 
   const flagList = r.flags ? r.flags.split('').map(f => FLAG_NAMES[f] || f).join(', ') : 'no flags';
   let sub = `flags: ${flagList}`;
-  if (r.badFlags.length) sub += ` · ignored unknown: ${r.badFlags.join('')}`;
+  if (r.badFlags.length) sub += ` · ignored unknown flag${r.badFlags.length > 1 ? 's' : ''}: ${r.badFlags.join('')}`;
   setSummary(true, `Valid pattern.<span class="sub">${escapeHtml(sub)}</span>`);
   runTest();
 }
@@ -87,31 +91,47 @@ function renderTokens(pattern) {
   }));
 }
 
-function runTest() {
-  if (!current) return;
-  const text = testEl.value;
-  let scanFlags = current.flags.includes('g') ? current.flags : `${current.flags}g`;
-  scanFlags = scanFlags.replace('y', '');
-  let re;
-  try { re = new RegExp(current.pattern, scanFlags); } catch { return; }
+/* Matching runs in a worker with a time limit, so a runaway pattern can't freeze the page */
+let worker = null;
+let runId = 0;
+let timer = null;
 
-  const matches = [];
-  let m;
-  let guard = 0;
-  while ((m = re.exec(text)) !== null && guard++ < 10000) {
-    matches.push({ index: m.index, str: m[0], groups: m.slice(1), named: m.groups || null });
-    if (m[0] === '') re.lastIndex++;
-  }
-  showMatches(text, matches);
+function startWorker() {
+  worker = new Worker(new URL('./regex-worker.js', import.meta.url));
+  worker.onmessage = ({ data }) => {
+    if (data.id !== runId) return;
+    clearTimeout(timer);
+    if (data.error) return;
+    showMatches(testEl.value, data.matches, data.capped);
+  };
 }
 
-function showMatches(text, matches) {
+function runTest() {
+  if (!current) return;
+  // Scan the whole text: always global, never sticky
+  const flags = `${current.flags.replace(/[gy]/g, '')}g`;
+  const id = ++runId;
+  if (!worker) startWorker();
+  clearTimeout(timer);
+  timer = setTimeout(() => {
+    if (id !== runId) return;
+    worker.terminate();
+    worker = null;
+    countEl.className = 'test-count warn';
+    countEl.textContent = `Stopped after ${TIME_LIMIT_MS / 1000} seconds: this pattern backtracks too much on this text`;
+    renderEl.textContent = testEl.value;
+    groupsEl.innerHTML = '<p class="empty-note">Look for nested quantifiers such as (a+)+ or (.*)*. They can take exponential time when a match fails, and are a known way to slow down or crash servers (ReDoS).</p>';
+  }, TIME_LIMIT_MS);
+  worker.postMessage({ id, pattern: current.pattern, flags, text: testEl.value });
+}
+
+function showMatches(text, matches, capped = false) {
   if (matches.length === 0) {
     countEl.className = 'test-count none';
     countEl.textContent = 'No matches';
   } else {
     countEl.className = 'test-count';
-    countEl.innerHTML = `<span class="n">${matches.length}</span> match${matches.length === 1 ? '' : 'es'}`;
+    countEl.innerHTML = `<span class="n">${matches.length}${capped ? '+' : ''}</span> match${matches.length === 1 ? '' : 'es'}${capped ? ', showing the first 10,000' : ''}`;
   }
 
   let html = '';
@@ -162,6 +182,7 @@ const PRESETS = [
   ['Named groups', String.raw`(?<first>\w+)\s(?<last>\w+)`, '', 'Ada Lovelace'],
   ['Digits only', String.raw`^\d+$`, '', '100249'],
   ['Lazy vs greedy', String.raw`<(.+?)>`, 'g', '<a> then <b> then <c>'],
+  ['Unicode letters', String.raw`\p{L}+`, 'gu', 'Café, naïve, Zürich and Αθήνα.'],
   ['UK postcode-ish', String.raw`[A-Z]{1,2}\d[A-Z\d]?\s?\d[A-Z]{2}`, 'gi', 'Send to SW1A 1AA or EC1A1BB please.'],
 ];
 $('#presets').replaceChildren(...PRESETS.map(([label, pattern, flags, sample]) => {
