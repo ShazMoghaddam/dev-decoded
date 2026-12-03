@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-GB" data-root="../" data-page="cron">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cron expressions, decoded</title>
+<meta name="description" content="Paste a cron schedule and see it explained field by field in plain English, with the next times it will run. Handles five and six-field cron.">
+<meta name="author" content="Shaz Moghaddam">
+<meta name="theme-color" content="#EFEFE9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1013" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://shazmoghaddam.github.io/dev-decoded/cron/">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="dev, decoded.">
+<meta property="og:title" content="Cron expressions, decoded">
+<meta property="og:description" content="Paste a cron schedule and see it explained field by field in plain English, with the next times it will run. Handles five and six-field cron.">
+<meta property="og:url" content="https://shazmoghaddam.github.io/dev-decoded/cron/">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+  // Set the theme before first paint: the visitor's choice, else the device's.
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem('dd-theme'); } catch (e) {}
+    document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Newsreader:ital,opsz,wght@1,6..72,400;0,6..72,500&display=swap">
+<link rel="stylesheet" href="../assets/css/decoded.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<nav id="site-nav"></nav>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">An interactive tool</p>
+    <h1>Cron expressions,<br>decoded<span class="dot">.</span></h1>
+    <p class="lede">Paste a cron schedule and see it explained field by field, with the next times it will run. Handles the standard five fields and the six-field form with seconds.</p>
+  </div>
+</header>
+
+<main class="tool" id="content">
+  <div class="wrap">
+    <div class="input-row" id="cronRow">
+      <label class="sr-only" for="cron">Cron expression</label>
+      <input id="cron" type="text" value="*/15 9-17 * * 1-5" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="summaryTxt">
+      <span class="mode-pill" id="modePill">5 fields</span>
+    </div>
+
+    <div class="summary" id="summary" role="status" aria-live="polite">
+      <span class="mark" id="summaryMark"></span>
+      <span class="txt" id="summaryTxt">&nbsp;</span>
+    </div>
+
+    <div class="cols">
+      <section class="panel" aria-labelledby="fieldsLabel">
+        <h2 class="label" id="fieldsLabel">Field by field</h2>
+        <div id="fields"></div>
+      </section>
+      <section class="panel" aria-labelledby="runsLabel">
+        <h2 class="label" id="runsLabel">Next runs</h2>
+        <ul class="runs" id="runs"></ul>
+        <p class="tz" id="tz"></p>
+      </section>
+    </div>
+
+    <div class="actions">
+      <button class="btn primary" id="shareBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg> Share this schedule</button>
+      <button class="btn" id="copyBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> Copy expression</button>
+    </div>
+
+    <section class="block" aria-labelledby="presetsLabel">
+      <h2 class="label" id="presetsLabel">Try a preset</h2>
+      <div class="chips" id="presets"></div>
+    </section>
+
+    <section class="block ref" aria-labelledby="refLabel">
+      <h2 class="label" id="refLabel">Reference</h2>
+      <div class="ref-grid two">
+        <table>
+          <thead><tr><th scope="col">Field</th><th scope="col">Values</th><th scope="col">Names</th></tr></thead>
+          <tbody id="refFields"></tbody>
+        </table>
+        <ul>
+          <li><code>*</code><span><b>Any value:</b> every unit in the field</span></li>
+          <li><code>,</code><span><b>List:</b> for example <code>1,15,30</code></span></li>
+          <li><code>-</code><span><b>Range:</b> for example <code>9-17</code></span></li>
+          <li><code>/</code><span><b>Step:</b> for example <code>*/15</code> or <code>0-30/5</code></span></li>
+          <li><code>?</code><span><b>Any value:</b> the same as <code>*</code>, used in the day fields</span></li>
+          <li><code>@</code><span><b>Shortcuts:</b> <code>@hourly</code> <code>@daily</code> <code>@weekly</code> <code>@monthly</code> <code>@yearly</code> <code>@reboot</code></span></li>
+          <li><code>6</code><span><b>Six fields:</b> a leading field adds seconds</span></li>
+          <li><code>OR</code><span><b>Day match:</b> if both day of month and day of week are set, a run happens when either one matches</span></li>
+        </ul>
+      </div>
+    </section>
+    <noscript><p class="wrap loading">This page needs JavaScript to search and filter. Turn it on and refresh.</p></noscript>
+  </div>
+</main>
+
+<footer id="site-footer"></footer>
+<script type="module" src="../assets/js/shell.js"></script>
+<script type="module" src="../assets/js/cron-page.js"></script>
+</body>
+</html>

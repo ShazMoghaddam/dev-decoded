@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-GB" data-root="../" data-page="exceptions">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python exceptions, decoded</title>
+<meta name="description" content="A searchable field guide to Python built-in exceptions and warnings, grouped by cause, with what triggers each one and how to fix it.">
+<meta name="author" content="Shaz Moghaddam">
+<meta name="theme-color" content="#EFEFE9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1013" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://shazmoghaddam.github.io/dev-decoded/exceptions/">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="dev, decoded.">
+<meta property="og:title" content="Python exceptions, decoded">
+<meta property="og:description" content="A searchable field guide to Python built-in exceptions and warnings, grouped by cause, with what triggers each one and how to fix it.">
+<meta property="og:url" content="https://shazmoghaddam.github.io/dev-decoded/exceptions/">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+  // Set the theme before first paint: the visitor's choice, else the device's.
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem('dd-theme'); } catch (e) {}
+    document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Newsreader:ital,opsz,wght@1,6..72,400;0,6..72,500&display=swap">
+<link rel="stylesheet" href="../assets/css/decoded.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<nav id="site-nav"></nav>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">A field guide</p>
+    <h1>Python exceptions,<br>decoded<span class="dot">.</span></h1>
+    <p class="lede">The errors and warnings Python raises when something goes wrong, gathered in one place: <strong id="heroCount">&nbsp;</strong>, each with what triggers it and the usual fix. Search it, skim it, bookmark it.</p>
+    <p class="reviewed" id="reviewed">&nbsp;</p>
+    <div>
+      <div class="decoder" id="decoder" aria-hidden="true">
+        <span class="tok" id="dTok">&nbsp;</span>
+        <span class="arrow">&#8594;</span>
+        <span class="exp" id="dExp">&nbsp;</span>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn primary" id="shareBtn" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+        Share
+      </button>
+      <button class="btn" id="pdfBtn" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 11l4 4 4-4M4 19h16"/></svg>
+        Save as PDF
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="controls">
+  <div class="wrap">
+    <div class="search" role="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="q" type="search" placeholder="Search" autocomplete="off" spellcheck="false" aria-label="Search Python exceptions">
+      <span class="kbd" aria-hidden="true">/</span>
+    </div>
+    <div class="chips" id="chips" role="toolbar" aria-label="Filter by group"></div>
+  </div>
+</div>
+
+<main class="guide" id="content" data-guide="exceptions" data-unit="errors and warnings" data-group="groups" data-hint="KeyError, import, index" data-share-text="A searchable field guide to Python exceptions, with the usual fix for each.">
+  <div class="wrap">
+    <p class="count" id="count" role="status" hidden></p>
+    <div id="sections"><p class="loading">Loading&#8230;</p></div>
+    <div class="noresults" id="noresults" hidden>
+      <div class="big">No matches</div>
+      <div>Nothing here for that one. Try a shorter word, or pick a different group.</div>
+    </div>
+    <noscript><p class="wrap loading">This page needs JavaScript to search and filter. Turn it on and refresh.</p></noscript>
+  </div>
+</main>
+
+<footer id="site-footer"></footer>
+<script type="module" src="../assets/js/shell.js"></script>
+<script type="module" src="../assets/js/guide.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-GB" data-root="./" data-page="home">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dev, decoded. Plain-English guides and tools for developers</title>
+<meta name="description" content="Searchable, plain-English field guides to tech acronyms, HTTP status codes, HTTP headers and Python exceptions, plus cron and regex explainers. Free and open source.">
+<meta name="author" content="Shaz Moghaddam">
+<meta name="theme-color" content="#EFEFE9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1013" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://shazmoghaddam.github.io/dev-decoded/">
+<link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="dev, decoded.">
+<meta property="og:title" content="dev, decoded. Plain-English guides and tools for developers">
+<meta property="og:description" content="Searchable, plain-English field guides to tech acronyms, HTTP status codes, HTTP headers and Python exceptions, plus cron and regex explainers. Free and open source.">
+<meta property="og:url" content="https://shazmoghaddam.github.io/dev-decoded/">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+  // Set the theme before first paint: the visitor's choice, else the device's.
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem('dd-theme'); } catch (e) {}
+    document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Newsreader:ital,opsz,wght@1,6..72,400;0,6..72,500&display=swap">
+<link rel="stylesheet" href="./assets/css/decoded.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<nav id="site-nav"></nav>
+
+<header class="hero home-hero">
+  <div class="wrap">
+    <p class="eyebrow">A developer's field kit</p>
+    <h1>dev,<br>decoded<span class="dot">.</span></h1>
+    <p class="lede">Plain-English guides and tools for the things developers look up every day: <strong><span id="homeTotal">500+</span> entries</strong> on acronyms, HTTP status codes and headers and Python errors, plus cron and regex explainers. Free, fast and open source.</p>
+    <div class="home-search search" role="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="homeSearch" type="search" placeholder="Search every guide" autocomplete="off" spellcheck="false"
+        aria-label="Search every guide" role="combobox" aria-expanded="false" aria-controls="homeResults" aria-autocomplete="list">
+      <span class="kbd" aria-hidden="true">/</span>
+      <div class="home-results" id="homeResults" role="listbox" aria-label="Search results" hidden></div>
+    </div>
+  </div>
+</header>
+
+<main class="tools" id="content">
+  <div class="wrap">
+    <h2 class="sr-only">The guides and tools</h2>
+    <div class="tool-grid" id="toolGrid"></div>
+    <p class="credit">Counts drawn with <a href="https://github.com/ShazMoghaddam/knok-matrix">KNOK Matrix</a>, an open-source set of geometric digits by Shaz Moghaddam.</p>
+    <noscript><p class="wrap loading">This page needs JavaScript to search and filter. Turn it on and refresh.</p></noscript>
+  </div>
+</main>
+
+<footer id="site-footer"></footer>
+<script type="module" src="./assets/js/shell.js"></script>
+<script type="module" src="./assets/js/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en-GB" data-root="/dev-decoded/" data-page="404">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found, dev, decoded.</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="This page does not exist. Head back to the dev, decoded. home page.">
+<meta name="author" content="Shaz Moghaddam">
+<meta name="theme-color" content="#EFEFE9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1013" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://shazmoghaddam.github.io/dev-decoded/404.html">
+<link rel="icon" href="/dev-decoded/assets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="dev, decoded.">
+<meta property="og:title" content="Page not found, dev, decoded.">
+<meta property="og:description" content="This page does not exist. Head back to the dev, decoded. home page.">
+<meta property="og:url" content="https://shazmoghaddam.github.io/dev-decoded/404.html">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+  // Set the theme before first paint: the visitor's choice, else the device's.
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem('dd-theme'); } catch (e) {}
+    document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Newsreader:ital,opsz,wght@1,6..72,400;0,6..72,500&display=swap">
+<link rel="stylesheet" href="/dev-decoded/assets/css/decoded.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<nav id="site-nav"></nav>
+<main class="not-found" id="content">
+  <div class="wrap">
+    <p class="code">404 Not Found</p>
+    <h1>Nothing here,<br>decoded<span class="dot">.</span></h1>
+    <p class="lede">The server could not find that page, the classic dead link. Try the home page, or pick a guide from the menu above.</p>
+    <div class="actions"><a class="btn primary" href="/dev-decoded/">Back to the home page</a></div>
+  </div>
+</main>
+<footer id="site-footer"></footer>
+<script type="module" src="/dev-decoded/assets/js/shell.js"></script>
+</body>
+</html>
