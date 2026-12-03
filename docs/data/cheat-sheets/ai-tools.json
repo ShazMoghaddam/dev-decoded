@@ -1,0 +1,188 @@
+{
+  "title": "AI tools",
+  "subtitle": "What each AI tool is best at, grouped by job",
+  "reviewed": "2026-12",
+  "color": "#E11D48",
+  "style": "text",
+  "note": "AI tools change faster than anything else here. Last checked December 2026: Windsurf became Devin Desktop, DALL·E was retired in favour of ChatGPT Images, Cody's individual plans ended (Amp is its successor) and Udio was dropped after it stopped downloads.",
+  "sections": [
+    {
+      "title": "General assistants",
+      "rows": [
+        [
+          "Claude",
+          "Writing, analysis, coding and long documents"
+        ],
+        [
+          "ChatGPT",
+          "All-round assistant with images and voice"
+        ],
+        [
+          "Gemini",
+          "Assistant built into Google apps"
+        ],
+        [
+          "Grok",
+          "Assistant with live posts from X"
+        ],
+        [
+          "Meta AI",
+          "Assistant in WhatsApp, Instagram and Facebook"
+        ],
+        [
+          "Mistral Le Chat",
+          "European assistant with open models"
+        ]
+      ]
+    },
+    {
+      "title": "Coding",
+      "rows": [
+        [
+          "Claude Code",
+          "Agent that works across your codebase"
+        ],
+        [
+          "Cursor",
+          "AI-first code editor"
+        ],
+        [
+          "GitHub Copilot",
+          "Autocomplete, chat and agents in your editor"
+        ],
+        [
+          "Devin Desktop",
+          "AI code editor (was Windsurf, renamed 2026)"
+        ],
+        [
+          "Amp",
+          "Coding agent from the Sourcegraph team"
+        ],
+        [
+          "Tabnine",
+          "Private, self-hostable code completion"
+        ]
+      ]
+    },
+    {
+      "title": "Research and writing",
+      "rows": [
+        [
+          "Perplexity",
+          "Answers with sources"
+        ],
+        [
+          "NotebookLM",
+          "Research grounded in your own documents"
+        ],
+        [
+          "Elicit",
+          "Searching and summarising papers"
+        ],
+        [
+          "Notion AI",
+          "Writing and search inside Notion"
+        ],
+        [
+          "Grammarly",
+          "Grammar and tone"
+        ],
+        [
+          "Gamma",
+          "Slides and documents from a prompt"
+        ]
+      ]
+    },
+    {
+      "title": "Images and video",
+      "rows": [
+        [
+          "Midjourney",
+          "Striking, artistic images"
+        ],
+        [
+          "ChatGPT Images",
+          "Images in ChatGPT (replaced DALL·E)"
+        ],
+        [
+          "Adobe Firefly",
+          "Images inside Adobe apps"
+        ],
+        [
+          "Stable Diffusion",
+          "Open models you can run yourself"
+        ],
+        [
+          "Sora",
+          "Video from text"
+        ],
+        [
+          "Runway",
+          "Video generation and editing"
+        ],
+        [
+          "Kling",
+          "Video generation"
+        ],
+        [
+          "Pika",
+          "Short, playful video clips"
+        ]
+      ]
+    },
+    {
+      "title": "Audio, voice and avatars",
+      "rows": [
+        [
+          "ElevenLabs",
+          "Lifelike voices and dubbing"
+        ],
+        [
+          "Suno",
+          "Songs from a prompt"
+        ],
+        [
+          "Descript",
+          "Edit audio and video like a document"
+        ],
+        [
+          "HeyGen",
+          "Talking avatar videos"
+        ],
+        [
+          "Synthesia",
+          "Training and explainer videos"
+        ],
+        [
+          "Murf",
+          "Voice-overs"
+        ]
+      ]
+    },
+    {
+      "title": "Automation",
+      "rows": [
+        [
+          "Zapier",
+          "Connect apps without code"
+        ],
+        [
+          "Make",
+          "Visual automation flows"
+        ],
+        [
+          "n8n",
+          "Open-source automation you can host"
+        ],
+        [
+          "Activepieces",
+          "Open-source alternative to Zapier"
+        ],
+        [
+          "LangChain",
+          "Build agents in code"
+        ]
+      ]
+    }
+  ]
+}

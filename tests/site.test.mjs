@@ -9,8 +9,11 @@ import { test, describe, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 import { serve } from '../scripts/serve.mjs';
+import { SHEETS } from '../docs/assets/js/sheets-list.js';
+import { TOOLS_COUNT } from './helpers.mjs';
 
-const PAGES = ['', 'acronyms/', 'status-codes/', 'headers/', 'exceptions/', 'cron/', 'regex/'];
+const PAGES = ['', 'acronyms/', 'status-codes/', 'headers/', 'exceptions/', 'cron/', 'regex/', 'cheat-sheets/', 'cheat-sheets/git/'];
+const SHEET_PAGES = SHEETS.map(id => `cheat-sheets/${id}/`);
 const WIDTHS = [320, 390, 768, 1280];
 
 let server, browser;
@@ -50,7 +53,7 @@ describe('every page, at every width', () => {
           const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
           assert.ok(overflow <= 0, `the page scrolls sideways by ${overflow}px`);
           assert.equal(await page.locator('h1').count(), 1, 'one h1');
-          assert.equal(await page.locator('.nav-links a').count(), 6, 'nav links');
+          assert.equal(await page.locator('.nav-links a').count(), TOOLS_COUNT, 'nav links');
           assert.equal(await page.locator('.site-footer .ft-legal').first().isVisible(), true, 'footer');
           assert.ok((await page.title()).includes('decoded'), 'page title');
         } finally {
@@ -64,7 +67,7 @@ describe('every page, at every width', () => {
 describe('site-wide', () => {
   test('every internal link on every page resolves', async () => {
     const seen = new Set();
-    for (const path of PAGES) {
+    for (const path of [...PAGES, ...SHEET_PAGES]) {
       const { page, close } = await open(path);
       const links = await page.$$eval('a[href]', as => as.map(a => a.href));
       await close();
@@ -190,4 +193,46 @@ describe('regex tool', () => {
     await page.waitForSelector('#count .n', { timeout: 2000 });
     await close();
   });
+});
+
+describe('cheat sheets', () => {
+  test('the gallery lists every sheet with a working PDF link', async () => {
+    const { page, close } = await open('cheat-sheets/');
+    assert.equal(await page.locator('.sheet-tile').count(), SHEETS.length);
+    const pdfs = await page.$$eval('.sheet-tile .pdf', as => as.map(a => a.href));
+    for (const pdf of pdfs) {
+      const res = await fetch(pdf);
+      assert.equal(res.status, 200, pdf);
+      assert.match(res.headers.get('content-type'), /application\/pdf/);
+    }
+    await close();
+  });
+
+  test('the filter narrows a sheet down', async () => {
+    const { page, close } = await open('cheat-sheets/git/');
+    const all = await visible(page, '.sheet-card li');
+    await page.fill('#filter', 'stash');
+    const some = await visible(page, '.sheet-card li');
+    assert.ok(some > 0 && some < all, `${some} of ${all} lines`);
+    await page.fill('#filter', 'zzzz');
+    assert.equal(await page.isVisible('#noresults'), true);
+    await close();
+  });
+
+  for (const id of SHEETS) {
+    test(`${id} prints onto one A4 page with nothing cut off`, async () => {
+      const { page, errors, close } = await open(`cheat-sheets/${id}/`, { width: 390 });
+      assert.deepEqual(errors, []);
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      assert.ok(overflow <= 0, `the page scrolls sideways by ${overflow}px on a phone`);
+      await page.emulateMedia({ media: 'print' });
+      const clipped = await page.$$eval('.sheet-code, .sheet-text, .sheet-note',
+        els => els.filter(e => e.scrollWidth > e.clientWidth + 1).map(e => e.textContent));
+      assert.deepEqual(clipped, [], 'lines wider than their cell');
+      const pdf = await page.pdf({ format: 'A4', printBackground: true, preferCSSPageSize: true });
+      const pages = (pdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;
+      assert.equal(pages, 1, `${id} prints onto ${pages} pages`);
+      await close();
+    });
+  }
 });

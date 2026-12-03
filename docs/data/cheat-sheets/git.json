@@ -1,0 +1,341 @@
+{
+  "title": "Git & GitHub",
+  "subtitle": "Version control, branching, collaboration and everyday workflows",
+  "reviewed": "2026-12",
+  "color": "#F05032",
+  "style": "code",
+  "sections": [
+    {
+      "title": "Setup and config",
+      "rows": [
+        [
+          "git config --global user.name \"Your Name\"",
+          "Name on your commits"
+        ],
+        [
+          "git config --global user.email \"you@example.com\"",
+          "Email on your commits"
+        ],
+        [
+          "git config --global init.defaultBranch main",
+          "New repos start on main"
+        ],
+        [
+          "git config --list",
+          "Show every setting"
+        ],
+        [
+          "git init",
+          "Start a repo in this folder"
+        ],
+        [
+          "git clone <url>",
+          "Copy a remote repo"
+        ]
+      ]
+    },
+    {
+      "title": "Staging and committing",
+      "rows": [
+        [
+          "git status",
+          "What changed, what is staged"
+        ],
+        [
+          "git add <file>",
+          "Stage one file"
+        ],
+        [
+          "git add .",
+          "Stage everything here"
+        ],
+        [
+          "git restore --staged <file>",
+          "Unstage a file"
+        ],
+        [
+          "git commit -m 'message'",
+          "Commit what is staged"
+        ],
+        [
+          "git commit -am 'message'",
+          "Stage tracked files and commit"
+        ],
+        [
+          "git commit --amend",
+          "Edit the last commit"
+        ]
+      ]
+    },
+    {
+      "title": "Branching",
+      "rows": [
+        [
+          "git branch",
+          "List local branches"
+        ],
+        [
+          "git switch <name>",
+          "Move to a branch"
+        ],
+        [
+          "git switch -c <name>",
+          "Create a branch and move to it"
+        ],
+        [
+          "git branch -m <new-name>",
+          "Rename the current branch"
+        ],
+        [
+          "git branch -d <name>",
+          "Delete a merged branch"
+        ],
+        [
+          "git branch -D <name>",
+          "Force delete a branch"
+        ]
+      ]
+    },
+    {
+      "title": "Merging and rebasing",
+      "rows": [
+        [
+          "git merge <branch>",
+          "Merge a branch into this one"
+        ],
+        [
+          "git merge --no-ff <branch>",
+          "Always make a merge commit"
+        ],
+        [
+          "git rebase main",
+          "Replay your commits on main"
+        ],
+        [
+          "git rebase -i HEAD~3",
+          "Squash or reword the last 3"
+        ],
+        [
+          "git cherry-pick <sha>",
+          "Copy one commit here"
+        ],
+        [
+          "git merge --abort",
+          "Back out of a merge"
+        ],
+        [
+          "git rebase --abort",
+          "Back out of a rebase"
+        ]
+      ]
+    },
+    {
+      "title": "Remotes",
+      "rows": [
+        [
+          "git remote -v",
+          "List remotes and their URLs"
+        ],
+        [
+          "git remote add origin <url>",
+          "Connect a remote"
+        ],
+        [
+          "git fetch origin",
+          "Download without merging"
+        ],
+        [
+          "git pull",
+          "Fetch and merge"
+        ],
+        [
+          "git push -u origin <branch>",
+          "Push and track a new branch"
+        ],
+        [
+          "git push origin --delete <branch>",
+          "Delete a remote branch"
+        ]
+      ]
+    },
+    {
+      "title": "Undoing changes",
+      "rows": [
+        [
+          "git restore <file>",
+          "Discard changes to a file"
+        ],
+        [
+          "git revert <sha>",
+          "New commit that undoes one"
+        ],
+        [
+          "git reset --soft HEAD~1",
+          "Undo commit, keep changes staged"
+        ],
+        [
+          "git reset --hard HEAD~1",
+          "Undo commit and changes (careful)"
+        ],
+        [
+          "git clean -fd",
+          "Delete untracked files (careful)"
+        ],
+        [
+          "git reflog",
+          "Find \"lost\" commits"
+        ]
+      ]
+    },
+    {
+      "title": "History and diffs",
+      "rows": [
+        [
+          "git log --oneline",
+          "One line per commit"
+        ],
+        [
+          "git log --graph --oneline --all",
+          "Branch graph"
+        ],
+        [
+          "git diff",
+          "Unstaged changes"
+        ],
+        [
+          "git diff --staged",
+          "Staged changes"
+        ],
+        [
+          "git diff main..dev",
+          "Compare two branches"
+        ],
+        [
+          "git show <sha>",
+          "One commit in full"
+        ],
+        [
+          "git blame <file>",
+          "Who changed each line"
+        ]
+      ]
+    },
+    {
+      "title": "Stash",
+      "rows": [
+        [
+          "git stash push -m 'wip'",
+          "Shelve work in progress"
+        ],
+        [
+          "git stash list",
+          "List stashes"
+        ],
+        [
+          "git stash pop",
+          "Reapply and drop the latest"
+        ],
+        [
+          "git stash apply stash@{2}",
+          "Reapply a specific stash"
+        ],
+        [
+          "git stash drop stash@{0}",
+          "Delete one stash"
+        ]
+      ]
+    },
+    {
+      "title": "Tags and releases",
+      "rows": [
+        [
+          "git tag -a v1.0.0 -m 'v1.0.0'",
+          "Annotated tag"
+        ],
+        [
+          "git push origin v1.0.0",
+          "Push one tag"
+        ],
+        [
+          "git push origin --tags",
+          "Push all tags"
+        ],
+        [
+          "git tag -d v1.0.0",
+          "Delete a local tag"
+        ]
+      ]
+    },
+    {
+      "title": "GitHub CLI",
+      "rows": [
+        [
+          "gh repo clone owner/repo",
+          "Clone from GitHub"
+        ],
+        [
+          "gh pr create --fill",
+          "Open a PR from this branch"
+        ],
+        [
+          "gh pr checkout 42",
+          "Check out PR #42 locally"
+        ],
+        [
+          "gh pr merge --squash",
+          "Squash and merge"
+        ],
+        [
+          "gh run watch",
+          "Follow the CI run live"
+        ]
+      ]
+    },
+    {
+      "title": "Useful tricks",
+      "rows": [
+        [
+          "git shortlog -sn",
+          "Commits per author"
+        ],
+        [
+          "git log --author='Name'",
+          "One person's commits"
+        ],
+        [
+          "git bisect start",
+          "Binary-search for a bad commit"
+        ],
+        [
+          "git rm --cached <file>",
+          "Stop tracking, keep the file"
+        ],
+        [
+          "git archive --format=zip HEAD > repo.zip",
+          "Zip the current tree"
+        ]
+      ]
+    },
+    {
+      "title": "Aliases",
+      "rows": [
+        [
+          "git config --global alias.st status",
+          "git st"
+        ],
+        [
+          "git config --global alias.co checkout",
+          "git co"
+        ],
+        [
+          "git config --global alias.lg \"log --oneline --graph\"",
+          "git lg"
+        ],
+        [
+          "git config --global alias.last \"log -1 HEAD\"",
+          "git last"
+        ]
+      ]
+    }
+  ]
+}

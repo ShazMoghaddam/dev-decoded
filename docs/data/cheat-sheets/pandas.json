@@ -1,0 +1,321 @@
+{
+  "title": "pandas",
+  "subtitle": "Everyday DataFrame work for data science and analysis",
+  "reviewed": "2026-12",
+  "color": "#E70488",
+  "style": "code",
+  "sections": [
+    {
+      "title": "Create and load",
+      "rows": [
+        [
+          "pd.DataFrame({'a': [1, 2], 'b': [3, 4]})",
+          "From a dict"
+        ],
+        [
+          "pd.read_csv('file.csv')",
+          "CSV"
+        ],
+        [
+          "pd.read_excel('file.xlsx')",
+          "Excel (needs openpyxl)"
+        ],
+        [
+          "pd.read_parquet('file.parquet')",
+          "Parquet, fast and typed"
+        ],
+        [
+          "pd.read_json('file.json')",
+          "JSON"
+        ],
+        [
+          "pd.read_sql(query, conn)",
+          "SQL query"
+        ]
+      ]
+    },
+    {
+      "title": "Inspect",
+      "rows": [
+        [
+          "df.head()  df.tail(3)",
+          "First and last rows"
+        ],
+        [
+          "df.shape",
+          "(rows, columns)"
+        ],
+        [
+          "df.info()",
+          "Types and missing values"
+        ],
+        [
+          "df.describe()",
+          "Summary statistics"
+        ],
+        [
+          "df.dtypes  df.columns",
+          "Types, column names"
+        ],
+        [
+          "df['col'].value_counts()",
+          "Count each value"
+        ]
+      ]
+    },
+    {
+      "title": "Select",
+      "rows": [
+        [
+          "df['col']  df[['a', 'b']]",
+          "One column, several"
+        ],
+        [
+          "df.loc[0, 'col']",
+          "By label"
+        ],
+        [
+          "df.iloc[0:3, 1:3]",
+          "By position"
+        ],
+        [
+          "df.at[0, 'col']",
+          "One value, fast"
+        ]
+      ]
+    },
+    {
+      "title": "Filter",
+      "rows": [
+        [
+          "df[df['a'] > 5]",
+          "Rows where a > 5"
+        ],
+        [
+          "df[(df.a > 1) & (df.b < 5)]",
+          "And: use & with brackets"
+        ],
+        [
+          "df[(df.a > 1) | (df.b < 5)]",
+          "Or: use |"
+        ],
+        [
+          "df[df['a'].isin([1, 2, 3])]",
+          "Match a list"
+        ],
+        [
+          "df[~df['a'].between(1, 5)]",
+          "Not in range"
+        ],
+        [
+          "df.query('a > 5 and b < 3')",
+          "Filter with a string"
+        ]
+      ]
+    },
+    {
+      "title": "Missing values",
+      "rows": [
+        [
+          "df.isna().sum()",
+          "Missing per column"
+        ],
+        [
+          "df.dropna()  df.dropna(axis=1)",
+          "Drop rows, drop columns"
+        ],
+        [
+          "df.fillna(0)",
+          "Fill with a value"
+        ],
+        [
+          "df.ffill()  df.bfill()",
+          "Fill forward, backward"
+        ],
+        [
+          "df.fillna(df.mean(numeric_only=True))",
+          "Fill with column means"
+        ],
+        [
+          "df.interpolate()",
+          "Fill by interpolating"
+        ]
+      ]
+    },
+    {
+      "title": "Sort and rank",
+      "rows": [
+        [
+          "df.sort_values('col', ascending=False)",
+          "Sort high to low"
+        ],
+        [
+          "df.sort_values(['a', 'b'])",
+          "Sort by several"
+        ],
+        [
+          "df.nlargest(5, 'col')",
+          "Top 5"
+        ],
+        [
+          "df['col'].rank()",
+          "Rank values"
+        ]
+      ]
+    },
+    {
+      "title": "Group and aggregate",
+      "rows": [
+        [
+          "df.groupby('col')['v'].mean()",
+          "Mean per group"
+        ],
+        [
+          "df.groupby('col').agg(total=('v', 'sum'), n=('v', 'size'))",
+          "Named aggregations"
+        ],
+        [
+          "df.groupby(['a', 'b']).size()",
+          "Count per combination"
+        ],
+        [
+          "df.pivot_table(values='v', index='r', columns='c', aggfunc='sum')",
+          "Pivot table"
+        ],
+        [
+          "df.groupby('col')['v'].transform('mean')",
+          "Group value on every row"
+        ]
+      ]
+    },
+    {
+      "title": "Combine",
+      "rows": [
+        [
+          "pd.merge(df1, df2, on='key')",
+          "Inner join"
+        ],
+        [
+          "pd.merge(df1, df2, on='key', how='left')",
+          "Left join"
+        ],
+        [
+          "pd.concat([df1, df2])",
+          "Stack rows"
+        ],
+        [
+          "pd.concat([df1, df2], axis=1)",
+          "Side by side"
+        ],
+        [
+          "df1.join(df2, on='key')",
+          "Join on the index"
+        ]
+      ]
+    },
+    {
+      "title": "Transform",
+      "rows": [
+        [
+          "df['col'].apply(fn)",
+          "Run a function per value"
+        ],
+        [
+          "df['col'].map({'a': 1, 'b': 2})",
+          "Swap values with a dict"
+        ],
+        [
+          "df.map(fn)",
+          "Every cell (was applymap)"
+        ],
+        [
+          "df.assign(total=df.a + df.b)",
+          "Add a column"
+        ],
+        [
+          "df.rename(columns={'old': 'new'})",
+          "Rename columns"
+        ],
+        [
+          "df.drop(columns=['col'])",
+          "Remove columns"
+        ],
+        [
+          "df['col'].astype('category')",
+          "Change type"
+        ]
+      ]
+    },
+    {
+      "title": "Text",
+      "rows": [
+        [
+          "df['col'].str.lower()  .str.strip()",
+          "Clean text"
+        ],
+        [
+          "df['col'].str.contains('pat', case=False)",
+          "Contains, any case"
+        ],
+        [
+          "df['col'].str.replace('a', 'b')",
+          "Replace text"
+        ],
+        [
+          "df['col'].str.split(',', expand=True)",
+          "Split into columns"
+        ]
+      ]
+    },
+    {
+      "title": "Dates",
+      "rows": [
+        [
+          "pd.to_datetime(df['date'])",
+          "Parse dates"
+        ],
+        [
+          "df['date'].dt.year  .dt.month_name()",
+          "Date parts"
+        ],
+        [
+          "df.resample('ME', on='date')['v'].sum()",
+          "Monthly totals"
+        ],
+        [
+          "df['v'].rolling(7).mean()",
+          "7-day rolling mean"
+        ]
+      ]
+    },
+    {
+      "title": "Reshape and export",
+      "rows": [
+        [
+          "df.melt(id_vars=['id'])",
+          "Wide to long"
+        ],
+        [
+          "df.pivot(index='r', columns='c', values='v')",
+          "Long to wide"
+        ],
+        [
+          "df.explode('col')",
+          "One row per list item"
+        ],
+        [
+          "df.reset_index(drop=True)",
+          "Fresh 0..n index"
+        ],
+        [
+          "df.to_csv('out.csv', index=False)",
+          "Save without the index"
+        ],
+        [
+          "df.to_parquet('out.parquet')",
+          "Save as Parquet"
+        ]
+      ]
+    }
+  ]
+}

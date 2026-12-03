@@ -1,0 +1,313 @@
+{
+  "title": "NumPy",
+  "subtitle": "Arrays, maths and numerical computing for data science",
+  "reviewed": "2026-12",
+  "color": "#0EA5E9",
+  "style": "code",
+  "sections": [
+    {
+      "title": "Create arrays",
+      "rows": [
+        [
+          "np.array([1, 2, 3])",
+          "From a list"
+        ],
+        [
+          "np.zeros((3, 4))  np.ones((2, 3))",
+          "Filled with 0 or 1"
+        ],
+        [
+          "np.full((2, 2), 7)",
+          "Filled with a value"
+        ],
+        [
+          "np.eye(3)",
+          "Identity matrix"
+        ],
+        [
+          "np.arange(0, 10, 2)",
+          "0, 2, 4, 6, 8"
+        ],
+        [
+          "np.linspace(0, 1, 5)",
+          "5 evenly spaced points"
+        ]
+      ]
+    },
+    {
+      "title": "Inspect",
+      "rows": [
+        [
+          "a.shape  a.ndim  a.size",
+          "Dimensions and counts"
+        ],
+        [
+          "a.dtype",
+          "Element type"
+        ],
+        [
+          "a.T",
+          "Transpose"
+        ],
+        [
+          "a.nbytes",
+          "Memory used"
+        ]
+      ]
+    },
+    {
+      "title": "Reshape",
+      "rows": [
+        [
+          "a.reshape(3, 4)",
+          "New shape, same data"
+        ],
+        [
+          "a.reshape(-1, 1)",
+          "Into one column"
+        ],
+        [
+          "a.ravel()  a.flatten()",
+          "To 1D: view, copy"
+        ],
+        [
+          "np.expand_dims(a, axis=0)  np.squeeze(a)",
+          "Add or drop an axis"
+        ],
+        [
+          "np.stack([a, b])",
+          "Join along a new axis"
+        ],
+        [
+          "np.concatenate([a, b], axis=0)",
+          "Join along an axis"
+        ]
+      ]
+    },
+    {
+      "title": "Index and slice",
+      "rows": [
+        [
+          "a[0]  a[-1]  a[1:3]",
+          "Item, last, slice"
+        ],
+        [
+          "a[::2]",
+          "Every second item"
+        ],
+        [
+          "a[1, 2]  a[:, 1]",
+          "Row 1 col 2, whole column 1"
+        ],
+        [
+          "a[a > 5]",
+          "Boolean mask"
+        ],
+        [
+          "a[[0, 2, 4]]",
+          "Pick by position (fancy indexing)"
+        ]
+      ]
+    },
+    {
+      "title": "Maths",
+      "rows": [
+        [
+          "a.sum()  a.mean()  a.std()",
+          "Totals and spread"
+        ],
+        [
+          "a.sum(axis=0)",
+          "Down each column"
+        ],
+        [
+          "np.median(a)  np.percentile(a, 75)",
+          "Median, 75th percentile"
+        ],
+        [
+          "np.cumsum(a)  np.diff(a)",
+          "Running total, differences"
+        ],
+        [
+          "np.sqrt(a)  np.exp(a)  np.log(a)",
+          "Element-wise maths"
+        ]
+      ]
+    },
+    {
+      "title": "Broadcasting",
+      "rows": [
+        [
+          "a + b  a * 2",
+          "Element-wise, shapes stretch to fit"
+        ],
+        [
+          "a @ b",
+          "Matrix multiply"
+        ],
+        [
+          "a[:, None] - b[None, :]",
+          "Every pair of differences"
+        ],
+        [
+          "np.broadcast_to(a, (3, 4))",
+          "See the stretched shape"
+        ]
+      ]
+    },
+    {
+      "title": "Linear algebra",
+      "rows": [
+        [
+          "np.linalg.inv(a)",
+          "Inverse"
+        ],
+        [
+          "np.linalg.det(a)",
+          "Determinant"
+        ],
+        [
+          "np.linalg.solve(A, b)",
+          "Solve Ax = b"
+        ],
+        [
+          "np.linalg.eig(a)",
+          "Eigenvalues and vectors"
+        ],
+        [
+          "np.linalg.svd(a)",
+          "Singular value decomposition"
+        ],
+        [
+          "np.linalg.norm(a)",
+          "Length (norm)"
+        ]
+      ]
+    },
+    {
+      "title": "Sort and search",
+      "rows": [
+        [
+          "np.sort(a)  np.argsort(a)",
+          "Sorted values, their positions"
+        ],
+        [
+          "np.argmin(a)  np.argmax(a)",
+          "Where the min, max is"
+        ],
+        [
+          "np.where(a > 0, a, 0)",
+          "Keep positives, else 0"
+        ],
+        [
+          "np.unique(a, return_counts=True)",
+          "Unique values and counts"
+        ],
+        [
+          "np.searchsorted(a, v)",
+          "Where v would go"
+        ]
+      ]
+    },
+    {
+      "title": "Random",
+      "rows": [
+        [
+          "rng = np.random.default_rng(42)",
+          "Seeded generator (modern way)"
+        ],
+        [
+          "rng.random((3, 3))",
+          "Uniform 0 to 1"
+        ],
+        [
+          "rng.normal(0, 1, 100)",
+          "Normal distribution"
+        ],
+        [
+          "rng.integers(0, 10, 5)",
+          "Whole numbers 0 to 9"
+        ],
+        [
+          "rng.choice(arr, 5, replace=False)",
+          "Sample without repeats"
+        ],
+        [
+          "rng.permutation(a)",
+          "Shuffled copy"
+        ]
+      ]
+    },
+    {
+      "title": "Sets",
+      "rows": [
+        [
+          "np.intersect1d(a, b)",
+          "In both"
+        ],
+        [
+          "np.union1d(a, b)",
+          "In either"
+        ],
+        [
+          "np.setdiff1d(a, b)",
+          "In a, not b"
+        ],
+        [
+          "np.isin(a, b)",
+          "Mask: is each item in b (in1d is gone in NumPy 2)"
+        ]
+      ]
+    },
+    {
+      "title": "Types and files",
+      "rows": [
+        [
+          "a.astype(np.float32)",
+          "Change type"
+        ],
+        [
+          "np.save('a.npy', a)  np.load('a.npy')",
+          "Binary save and load"
+        ],
+        [
+          "np.savetxt('a.csv', a, delimiter=',')",
+          "Save as CSV"
+        ],
+        [
+          "np.loadtxt('a.csv', delimiter=',')",
+          "Load a CSV"
+        ]
+      ]
+    },
+    {
+      "title": "Useful tricks",
+      "rows": [
+        [
+          "np.clip(a, 0, 1)",
+          "Limit to a range"
+        ],
+        [
+          "np.isnan(a)  np.nan_to_num(a)",
+          "Find, replace NaNs"
+        ],
+        [
+          "np.nanmean(a)",
+          "Mean ignoring NaNs"
+        ],
+        [
+          "np.histogram(a, bins=10)",
+          "Counts per bin"
+        ],
+        [
+          "np.tile(a, (2, 3))",
+          "Repeat in a grid"
+        ],
+        [
+          "np.pad(a, 1, mode='constant')",
+          "Pad with zeros"
+        ]
+      ]
+    }
+  ]
+}

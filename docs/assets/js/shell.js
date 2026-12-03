@@ -13,12 +13,14 @@ export const TOOLS = [
     blurb: 'Every official code, plus the nginx, Cloudflare and AWS ones you meet in real logs.' },
   { id: 'headers', name: 'HTTP headers', short: 'Headers', color: '#0891B2', kind: 'Field guide', data: 'headers', unit: 'headers',
     blurb: 'The metadata browsers and servers attach to every request and response, from caching to CORS.' },
-  { id: 'exceptions', name: 'Python exceptions', short: 'Exceptions', color: '#DC2626', kind: 'Field guide', data: 'exceptions', unit: 'errors and warnings',
+  { id: 'exceptions', name: 'Python exceptions', short: 'Exceptions', color: '#DC2626', kind: 'Field guide', data: 'exceptions', unit: 'errors & warnings',
     blurb: 'What each built-in error and warning means, why it happened, and the usual fix.' },
   { id: 'cron', name: 'Cron expressions', short: 'Cron', color: '#D97706', kind: 'Interactive tool', sample: '*/15 9-17 * * 1-5',
     blurb: 'Paste a schedule and see it explained field by field, with the next times it will run.' },
   { id: 'regex', name: 'Regular expressions', short: 'Regex', color: '#7C3AED', kind: 'Interactive tool', sample: '/(\\d{4})-(\\d{2})-(\\d{2})/g',
     blurb: 'Paste a pattern and see it explained token by token, then test it live against your own text.' },
+  { id: 'cheat-sheets', name: 'Cheat sheets', short: 'Cheat sheets', color: '#DB2777', kind: 'Printable PDFs', sheets: true, unit: 'sheets',
+    blurb: 'One-page references for Python, pandas, SQL, Git, NumPy, Matplotlib, AI tools and more. Free to print.' },
 ];
 
 const root = document.documentElement.dataset.root || './';
